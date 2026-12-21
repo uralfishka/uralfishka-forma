@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta data-own charset="utf-8">
+<meta data-own name="viewport" content="width=device-width, initial-scale=1">
+<title data-own>Конструктор формы заказа</title>
+<meta data-own name="claude:search" content="Конструктор формы заказа снастей для рыбалки на рипуса. Хозяин мастерской выбирает шаблон, меняет вопросы, варианты ответов, цены и условия показа, а справа сразу видит форму на экране телефона. Готовую форму можно сохранить, скопировать настройки или скачать отдельной страницей для клиентов. Похоже на простой редактор анкет вроде Яндекс Форм.">
+<link data-own rel="preconnect" href="https://fonts.googleapis.com">
+<link data-own href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style data-own>
+:root{color-scheme:light dark;
+ --bg:light-dark(#eef4f8,#0b1822);--panel:light-dark(#ffffff,#122633);--ink:light-dark(#13293a,#e6f0f6);
+ --muted:light-dark(#5b7285,#93abbd);--line:light-dark(#d5e2eb,#244255);--deep:#0f2a3d;--deep2:#1d4a66;
+ --acc:#f26b1d;--acc2:light-dark(#ffeee3,#3a2216);--ok:light-dark(#1f7a50,#5fd49a);--err:light-dark(#c0341d,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{background:linear-gradient(150deg,var(--deep),var(--deep2));color:#fff;padding:22px max(4vw,16px) 0}
+.top h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.05;font-weight:800;letter-spacing:-.5px}
+.top p{margin:8px 0 0;color:#c9dbe7;max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding-bottom:14px}
+.bar .sp{flex:1}
+.btn{border:0;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600;background:var(--panel);color:var(--ink);border:1.5px solid var(--line)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.top .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}
+.top .btn.main{background:var(--acc);border-color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:default}
+.state{font-size:14px;color:#c9dbe7}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{border:0;background:transparent;color:#c9dbe7;padding:12px 14px;border-radius:12px 12px 0 0;font-weight:600;white-space:nowrap;min-height:44px}
+.tabs button.on{background:var(--bg);color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;padding:20px max(4vw,16px) 60px;max-width:1360px;margin:0 auto}
+.phonecol{position:sticky;top:12px;align-self:start}
+.mswitch{display:none}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.phonecol{position:static}
+ .mswitch{display:flex;gap:6px;padding:12px max(4vw,16px) 0}
+ .mswitch button{flex:1}
+ body[data-m=edit] .phonecol{display:none} body[data-m=prev] .edcol{display:none}}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{color:var(--muted);font-size:14px;margin:4px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>.grow{flex:1 1 220px}
+label.f{display:block;font-size:13.5px;color:var(--muted);margin:10px 0 4px}
+input.t,textarea.t,select.t{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg);font-size:16px;min-height:44px}
+textarea.t{min-height:70px;resize:vertical}
+.ib{border:1.5px solid var(--line);background:var(--panel);border-radius:10px;min-width:40px;min-height:40px;padding:6px 10px;font-weight:600;font-size:14px}
+.ib.del{color:var(--err)}
+.q{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:12px;background:var(--bg)}
+.q.open{border-color:var(--acc)}
+.qh{display:flex;gap:8px;align-items:center}
+.qh .ttl{flex:1;font-weight:600;cursor:pointer;padding:6px 0}
+.qh .ttl small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+.tag{display:inline-block;font-size:12.5px;border-radius:99px;padding:1px 8px;background:var(--acc2);color:var(--acc);font-weight:600;margin-left:6px;vertical-align:1px}
+.tag.c{background:light-dark(#e4eef5,#1c3747);color:var(--muted)}
+.opts{display:grid;gap:6px;margin-top:6px}
+.opt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 84px auto;gap:6px;align-items:center}
+.opt input{min-height:40px;padding:7px 9px;font-size:15px}
+.imgc{display:inline-flex;align-items:center;gap:6px}
+.imgc img{width:40px;height:40px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.imgc img.big{width:96px;height:72px}
+@media(max-width:620px){.opt{grid-template-columns:minmax(0,1fr) 84px auto}.opt .oh{grid-column:1/-1;grid-row:2}}
+.cond{margin-top:10px;padding:10px;border-radius:12px;background:light-dark(#e8f1f7,#0e2230)}
+.chk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chk label{display:flex;gap:6px;align-items:center;background:var(--panel);border:1.5px solid var(--line);border-radius:99px;padding:5px 10px;font-size:14px;cursor:pointer}
+.sw{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;min-height:40px}
+.sw input{width:20px;height:20px;accent-color:var(--acc)}
+.add{margin-top:10px;border:1.5px dashed var(--line);background:transparent;border-radius:12px;padding:10px 14px;min-height:44px;font-weight:600;color:var(--acc);width:100%}
+.tpl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.tpl .card{display:flex;flex-direction:column;margin:0}
+.tpl .card p{flex:1}
+.tpl ul{margin:6px 0 12px;padding-left:20px;color:var(--muted);font-size:14.5px}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:10px}
+.find div{background:var(--bg);border-radius:12px;padding:12px}
+.find b{display:block;font-size:30px;line-height:1.1;color:var(--acc)}
+.find span{font-size:14px;color:var(--muted)}
+pre.out{white-space:pre-wrap;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:13px;max-height:260px;overflow:auto}
+.modal{position:fixed;inset:0;background:rgba(5,15,22,.55);display:none;place-items:center;padding:16px;z-index:50}
+.modal.on{display:grid}
+.modal .card{max-width:480px;width:100%}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 18px;border-radius:12px;z-index:60;display:none;max-width:90vw}
+.toast.on{display:block}
+.phone{border:10px solid #1a2630;border-radius:38px;background:#1a2630;box-shadow:0 20px 50px rgba(10,30,45,.25);overflow:hidden}
+.phone .scr{height:min(760px,calc(100vh - 140px));min-height:520px;overflow:auto;border-radius:28px;background:#eef5f9}
+.phcap{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:14px;color:var(--muted)}
+@media(max-width:980px){.phone .scr{height:auto;min-height:0;overflow:visible}}
+</style>
+<style data-own id="formcss">
+.uf{--uf-bg:#eef5f9;--uf-card:#fff;--uf-ink:#13293a;--uf-muted:#5d7385;--uf-line:#d6e3ec;--uf-deep:#0f2a3d;--uf-acc:#f26b1d;--uf-acc2:#ffefe4;--uf-err:#c0341d;
+ background:var(--uf-bg);color:var(--uf-ink);font:16px/1.45 "Golos Text",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100%;color-scheme:light}
+.uf *{box-sizing:border-box;min-width:0}
+.uf button,.uf input,.uf textarea{font:inherit;color:inherit}
+.uf-h{background:linear-gradient(160deg,#0f2a3d,#1d4a66);color:#fff;padding:18px 18px 16px}
+.uf-h b{font-size:18px;font-weight:800;display:block}
+.uf-h p{margin:6px 0 0;color:#cfe0ea;font-size:15px}
+.uf-pr{height:6px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:14px;overflow:hidden}
+.uf-pr i{display:block;height:100%;background:var(--uf-acc);border-radius:9px;transition:width .25s}
+.uf-sn{font-size:13px;color:#cfe0ea;margin-top:6px}
+.uf-m{padding:16px 14px 18px}
+.uf h2{font-size:21px;margin:2px 2px 4px;line-height:1.2}
+.uf .uf-lead{margin:0 2px 14px;color:var(--uf-muted);font-size:15px}
+.uf-q{margin-bottom:18px}
+.uf-ql{font-weight:700;margin:0 2px 2px}
+.uf-ql em{color:var(--uf-acc);font-style:normal}
+.uf-qh{color:var(--uf-muted);font-size:14px;margin:0 2px 8px}
+.uf-os{display:flex;flex-wrap:wrap;gap:8px}
+.uf-os.cards{display:grid;gap:8px}
+.uf-o{border:2px solid var(--uf-line);background:var(--uf-card);border-radius:999px;padding:9px 15px;font-weight:600;cursor:pointer;min-height:44px;text-align:left}
+.uf-os.cards .uf-o{border-radius:14px;padding:10px 14px;width:100%}
+.uf-o small{display:block;font-weight:400;color:var(--uf-muted);font-size:13.5px;margin-top:2px}
+.uf-o .pz{float:right;font-weight:600;color:var(--uf-muted);font-size:14px;margin-left:8px}
+.uf-o.on{border-color:var(--uf-acc);background:var(--uf-acc2)}
+.uf-os.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.uf-os.pics .uf-o{border-radius:14px;padding:8px;width:100%}
+.uf-o img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:6px;background:var(--uf-line)}
+.uf-i{width:100%;border:2px solid var(--uf-line);border-radius:12px;padding:10px 12px;background:var(--uf-card);font-size:16px;min-height:46px}
+textarea.uf-i{min-height:84px;resize:vertical}
+.uf-tip{background:#fff7d6;border-radius:12px;padding:9px 12px;font-size:14px;margin-top:8px;color:#5a4500}
+.uf-e{color:var(--uf-err);font-size:14px;margin:6px 2px 0;font-weight:600}
+.uf-add{display:flex;flex-wrap:wrap;gap:8px}
+.uf-add button{border:2px dashed var(--uf-acc);background:var(--uf-card);color:var(--uf-acc);border-radius:12px;padding:9px 13px;font-weight:700;min-height:44px;cursor:pointer}
+.uf-add.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.uf-add.pics button{text-align:left;padding:8px}
+.uf-add img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:6px}
+.uf-ith img{width:52px;height:52px;object-fit:cover;border-radius:10px;flex:none}
+.uf-it{background:var(--uf-card);border:2px solid var(--uf-line);border-radius:16px;padding:12px;margin-top:12px}
+.uf-ith{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.uf-ith b{flex:1;font-size:17px}
+.uf-qty{display:flex;align-items:center;gap:4px}
+.uf-qty button,.uf-x{width:40px;height:40px;border-radius:10px;border:2px solid var(--uf-line);background:var(--uf-bg);font-weight:800;cursor:pointer}
+.uf-qty span{min-width:26px;text-align:center;font-weight:700}
+.uf-x{color:var(--uf-err)}
+.uf-it .uf-q{margin-bottom:12px}
+.uf-it .uf-o{padding:7px 12px;min-height:40px;font-size:15px}
+.uf-sum{background:var(--uf-card);border-radius:16px;padding:14px;border:2px solid var(--uf-line)}
+.uf-sum pre{white-space:pre-wrap;margin:0;font:inherit;font-size:15px}
+.uf-tot{margin-top:10px;font-weight:800;font-size:18px}
+.uf-info{margin-top:12px;font-size:14.5px;color:var(--uf-muted);white-space:pre-line}
+.uf-nav{display:flex;gap:8px;padding:12px 14px 18px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--uf-bg) 30%)}
+.uf-nav button{flex:1;border-radius:14px;min-height:50px;font-weight:700;border:2px solid var(--uf-line);background:var(--uf-card);cursor:pointer}
+.uf-nav .go{background:var(--uf-acc);border-color:var(--uf-acc);color:#fff;flex:2}
+.uf-fin{display:grid;gap:8px;margin-top:6px}
+.uf-fh{font-weight:700;margin:16px 2px 0}
+.uf-fin a,.uf-fin button{width:100%;display:block;text-align:center;border-radius:14px;padding:13px;font-weight:700;text-decoration:none;border:2px solid var(--uf-line);background:var(--uf-card);cursor:pointer;color:var(--uf-ink)}
+.uf-fin .go{background:var(--uf-acc);border-color:var(--uf-acc);color:#fff}
+.uf-ok{color:#1f7a50;font-weight:700;text-align:center;margin-top:8px;min-height:1.4em}
+.uf-f{text-align:center;color:var(--uf-muted);font-size:13px;padding:6px 14px 20px}
+</style>
+</head>
+<body data-m="edit">
+<header class="top" data-own>
+ <h1>Конструктор формы заказа</h1>
+ <p>Слева настраиваете вопросы, варианты и условия, справа сразу видно, как форму увидит клиент. Начать можно с шаблона: все три собраны по переписке сообщества.</p>
+ <div class="bar">
+  <button class="btn" id="undo" type="button">Отменить</button>
+  <button class="btn" id="redo" type="button">Вернуть</button>
+  <span class="sp"></span>
+  <span class="state" id="state"></span>
+  <button class="btn main" id="save" type="button">Сохранить</button>
+ </div>
+ <nav class="tabs" id="tabs">
+  <button type="button" data-tab="steps" class="on">Вопросы</button>
+  <button type="button" data-tab="prods">Товары и цены</button>
+  <button type="button" data-tab="texts">Тексты и контакты</button>
+  <button type="button" data-tab="tpls">Шаблоны</button>
+  <button type="button" data-tab="out">Перенос и выгрузка</button>
+ </nav>
+</header>
+<div class="mswitch" data-own>
+ <button class="btn main" type="button" data-m="edit">Редактор</button>
+ <button class="btn" type="button" data-m="prev">Как видит клиент</button>
+</div>
+<main class="layout" data-own>
+ <section class="edcol" id="ed" aria-live="polite"></section>
+ <aside class="phonecol">
+  <div class="phcap"><span>Так видит клиент</span><button class="ib" id="restart" type="button">Сначала</button></div>
+  <div class="phone"><div class="scr" id="prev"></div></div>
+ </aside>
+</main>
+<div class="modal" id="modal" data-own><div class="card"><h3 id="mt"></h3><p class="note" id="mx"></p><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" id="mno" type="button">Отмена</button><button class="btn main" id="myes" type="button">Да</button></div></div></div>
+<div class="toast" id="toast" data-own></div>
+
+<script type="application/json" id="cfg" data-own>null</script>
+
+<script id="runtime" data-own>
+/* Движок формы для клиента. Он же работает в предпросмотре и в выгруженной странице. */
+window.UF = (function(){
+ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+ function optOf(q, id){ return (q.opts||[]).find(o => o.id === id); }
+ function shown(cond, ans, qs){
+  if(!cond || !cond.q || !(cond.any||[]).length) return true;
+  const v = ans[cond.q];
+  if(v == null) return false;
+  if(Array.isArray(v)) return v.some(x => cond.any.includes(typeof x === 'object' ? x.pid : x));
+  return cond.any.includes(v);
+ }
+ function mount(root, cfg, opt){
+  opt = opt || {};
+  let st = opt.state || {i:0, ans:{}, other:{}, done:false};
+  let err = {};
+  const steps = () => cfg.steps.filter(s => s.items.some(q => shown(q.showIf, st.ans)) && shown(s.showIf, st.ans));
+  const prod = id => (cfg.products||[]).find(p => p.id === id);
+  function emit(){ opt.onState && opt.onState(st); }
+
+  function qVal(q, ans, other){
+   const v = ans[q.id];
+   if(q.type === 'one'){ const o = optOf(q, v); if(!o) return ''; return o.other ? (other[q.id] || o.l) : o.l; }
+   if(q.type === 'many'){ return (v||[]).map(id => { const o = optOf(q,id); return o ? (o.other ? (other[q.id+'.'+id] || o.l) : o.l) : ''; }).filter(Boolean).join(', '); }
+   return (v||'').trim();
+  }
+  function itemPrice(it){
+   const p = prod(it.pid); if(!p) return 0;
+   let base = +p.price || 0, add = 0;
+   (p.fields||[]).forEach(f => { if(!shown(f.showIf, it.f)) return; const o = optOf(f, it.f[f.id]); if(o){ if(+o.price) base = +o.price; if(+o.add) add += +o.add; } });
+   return (base + add) * (it.qty||1);
+  }
+  function refVal(items, fid){
+   const out = [];
+   items.forEach(x => { const p = prod(x.pid); (p && p.fields || []).forEach(f => { if(f.id === fid && shown(f.showIf, x.f)){ const v = qVal(f, x.f, x.o||{}); v && !out.includes(v) && out.push(v); } }); });
+   return out.join(' / ');
+  }
+  function itemText(it, items){
+   const p = prod(it.pid); if(!p) return '';
+   const parts = (p.fields||[]).filter(f => shown(f.showIf, it.f)).map(f => {
+    let v = qVal(f, it.f, it.o||{}); const o = optOf(f, it.f[f.id]);
+    if(o && o.ref && items){ const r = refVal(items, o.ref); if(r) v += ' (' + r + ')'; }
+    return v ? (f.short ? f.short + ': ' : '') + v : ''; }).filter(Boolean);
+   return p.name + (parts.length ? ' — ' + parts.join(', ') : '');
+  }
+  function summary(){
+   const L = []; let tot = 0, priced = true, any = false;
+   steps().forEach(s => s.items.forEach(q => {
+    if(!shown(q.showIf, st.ans)) return;
+    if(q.type === 'cart'){
+     if(q.short && (st.ans[q.id]||[]).length) L.push(q.short + ':');
+     (st.ans[q.id]||[]).forEach((it,k) => { const pr = itemPrice(it); any = true; if(!pr) priced = false; tot += pr;
+      L.push((k+1) + ') ' + itemText(it, st.ans[q.id]) + ' × ' + (it.qty||1) + (cfg.meta.prices && pr ? ' · ≈' + money(pr) : '')); });
+     if((st.ans[q.id]||[]).length) L.push('');
+    } else {
+     const v = qVal(q, st.ans, st.other); if(v) L.push((q.short || q.l) + ': ' + v);
+    }
+   }));
+   return {text: L.join('\n').trim(), tot, priced: priced && any};
+  }
+  function orderText(){
+   const sm = summary();
+   return (cfg.meta.orderHead ? cfg.meta.orderHead + '\n\n' : '') + sm.text + (cfg.meta.prices && sm.tot ? '\n\nПримерно: ' + money(sm.tot) + ' без доставки' : '');
+  }
+  function channels(){
+   const m = cfg.meta, t = encodeURIComponent(orderText()), out = [];
+   if(/^https:\/\//.test(m.vk || '')) out.push({k:'vk', href:m.vk, l:'Скопировать и открыть сообщения ВК'});
+   let wa = String(m.wa || '').replace(/\D/g, ''); if(wa.length === 11 && wa[0] === '8') wa = '7' + wa.slice(1);
+   if(wa.length >= 10) out.push({k:'wa', href:'https://wa.me/' + wa + '?text=' + t, l:'Отправить в WhatsApp'});
+   const tg = String(m.tg || '').trim().replace(/^https?:\/\/t\.me\//, '').replace(/^@/, '');
+   if(/^[A-Za-z0-9_]{4,32}$/.test(tg)) out.push({k:'tg', href:'https://t.me/' + tg + '?text=' + t, l:'Отправить в Telegram'});
+   const em = String(m.email || '').trim();
+   if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) out.push({k:'mail', href:'mailto:' + em + '?subject=' + encodeURIComponent(m.orderHead || 'Заказ с формы') + '&body=' + t, l:'Отправить на почту'});
+   return out;
+  }
+  function copyText(txt){
+   let ok = false;
+   try { const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    root.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length); ok = document.execCommand('copy'); ta.remove(); } catch(_) {}
+   try { navigator.clipboard.writeText(txt).catch(() => {}); ok = ok || !!navigator.clipboard; } catch(_) {}
+   return ok;
+  }
+  function check(s){
+   err = {};
+   s.items.forEach(q => {
+    if(!shown(q.showIf, st.ans)) return;
+    const v = st.ans[q.id];
+    if(q.type === 'cart'){
+     if(q.req && !(v||[]).length) err[q.id] = 'Добавьте хотя бы одну позицию';
+     (v||[]).forEach(it => { const p = prod(it.pid); (p && p.fields || []).forEach(f => {
+      if(f.req && shown(f.showIf, it.f) && !it.f[f.id]) err[it.u + f.id] = 'Выберите вариант'; }); });
+     return;
+    }
+    if(q.req && (v == null || v === '' || (Array.isArray(v) && !v.length))) err[q.id] = q.type === 'one' || q.type === 'many' ? 'Выберите вариант' : 'Заполните, пожалуйста';
+   });
+   return !Object.keys(err).length;
+  }
+  function optsHtml(q, val, key, other, many){
+   const pics = (q.opts||[]).some(o => o.img), cards = !pics && (q.opts||[]).some(o => o.h);
+   const pr = o => cfg.meta.prices && (+o.price || +o.add) ? '<span class="pz">' + (+o.add ? '+' : '') + esc(money(+o.price || +o.add)) + '</span>' : '';
+   let h = '<div class="uf-os' + (pics ? ' pics' : cards ? ' cards' : '') + '">' + (q.opts||[]).map(o => {
+    const on = many ? (val||[]).includes(o.id) : val === o.id;
+    return '<button type="button" class="uf-o' + (on ? ' on' : '') + '" data-k="' + esc(key) + '" data-o="' + esc(o.id) + '"' + (many ? ' data-many="1"' : '') + ' aria-pressed="' + on + '">' + (o.img ? '<img src="' + esc(o.img) + '" alt="">' : '') + pr(o) + esc(o.l) + (o.h && (cards || pics) ? '<small>' + esc(o.h) + '</small>' : '') + '</button>';
+   }).join('') + '</div>';
+   (q.opts||[]).forEach(o => {
+    const on = many ? (val||[]).includes(o.id) : val === o.id;
+    if(on && o.other) h += '<input class="uf-i" style="margin-top:8px" data-ok="' + esc(many ? key + '.' + o.id : key) + '" placeholder="' + esc(o.ph || 'Напишите свой вариант') + '" value="' + esc(other[many ? q.id + '.' + o.id : q.id] || '') + '">';
+    if(on && o.tip) h += '<div class="uf-tip">' + esc(o.tip) + '</div>';
+   });
+   return h;
+  }
+  function qHtml(q, ans, other, key, eKey){
+   const lab = '<div class="uf-ql">' + esc(q.l) + (q.req ? ' <em>*</em>' : '') + '</div>' + (q.h ? '<div class="uf-qh">' + esc(q.h) + '</div>' : '');
+   let body = '';
+   if(q.type === 'one' || q.type === 'many') body = optsHtml(q, ans[q.id], key, other, q.type === 'many');
+   else if(q.type === 'long') body = '<textarea class="uf-i" data-t="' + esc(key) + '" placeholder="' + esc(q.ph||'') + '">' + esc(ans[q.id]||'') + '</textarea>';
+   else body = '<input class="uf-i" data-t="' + esc(key) + '" type="' + (q.type === 'phone' ? 'tel' : q.type === 'date' ? 'date' : 'text') + '" placeholder="' + esc(q.ph||'') + '" value="' + esc(ans[q.id]||'') + '">';
+   return '<div class="uf-q">' + lab + body + (err[eKey] ? '<div class="uf-e">' + esc(err[eKey]) + '</div>' : '') + '</div>';
+  }
+  function cartHtml(q){
+   const items = st.ans[q.id] || [];
+   let h = '<div class="uf-q"><div class="uf-ql">' + esc(q.l) + (q.req ? ' <em>*</em>' : '') + '</div>' + (q.h ? '<div class="uf-qh">' + esc(q.h) + '</div>' : '');
+   const ps = (q.prods||[]).map(prod).filter(Boolean);
+   h += '<div class="uf-add' + (ps.some(p => p.img) ? ' pics' : '') + '">' + ps.map(p => '<button type="button" data-addp="' + esc(p.id) + '" data-q="' + esc(q.id) + '">' + (p.img ? '<img src="' + esc(p.img) + '" alt="">' : '') + '+ ' + esc(p.name) + '</button>').join('') + '</div>';
+   if(err[q.id]) h += '<div class="uf-e">' + esc(err[q.id]) + '</div>';
+   items.forEach((it, k) => {
+    const p = prod(it.pid); if(!p) return;
+    const pr = itemPrice(it);
+    h += '<div class="uf-it"><div class="uf-ith">' + (p.img ? '<img src="' + esc(p.img) + '" alt="">' : '') + '<b>' + esc(p.name) + '</b><div class="uf-qty"><button type="button" data-qty="-1" data-q="' + esc(q.id) + '" data-n="' + k + '" aria-label="Меньше">−</button><span>' + (it.qty||1) + '</span><button type="button" data-qty="1" data-q="' + esc(q.id) + '" data-n="' + k + '" aria-label="Больше">+</button></div><button type="button" class="uf-x" data-rm="' + k + '" data-q="' + esc(q.id) + '" aria-label="Убрать">✕</button></div>';
+    if(p.h) h += '<div class="uf-qh">' + esc(p.h) + '</div>';
+    (p.fields||[]).forEach(f => { if(shown(f.showIf, it.f)) h += qHtml(f, it.f, it.o || (it.o = {}), q.id + '|' + k + '|' + f.id, it.u + f.id); });
+    if(cfg.meta.prices && pr) h += '<div class="uf-qh" style="text-align:right;margin:0">≈ ' + esc(money(pr)) + '</div>';
+    h += '</div>';
+   });
+   return h + '</div>';
+  }
+  function draw(){
+   const S = steps();
+   if(st.i >= S.length) st.i = Math.max(0, S.length - 1);
+   const total = S.length + 1, cur = st.done ? total : st.i + 1;
+   let h = '<div class="uf-h"><b>' + esc(cfg.meta.brand) + '</b>' + (st.i === 0 && !st.done ? '<p>' + esc(cfg.meta.intro) + '</p>' : '') +
+    '<div class="uf-pr"><i style="width:' + Math.round(cur / total * 100) + '%"></i></div><div class="uf-sn">Шаг ' + cur + ' из ' + total + (st.done ? ' · проверка' : ' · ' + esc(S[st.i] ? S[st.i].t : '')) + '</div></div><div class="uf-m">';
+   if(st.done){
+    const sm = summary();
+    h += '<h2>Проверьте заказ</h2><p class="uf-lead">' + esc(cfg.meta.check) + '</p><div class="uf-sum"><pre>' + esc(sm.text || 'Пока пусто') + '</pre>' +
+     (cfg.meta.prices && sm.tot ? '<div class="uf-tot">Примерно ' + esc(money(sm.tot)) + (sm.priced ? '' : ' + позиции без цены') + '</div><div class="uf-qh" style="margin:2px 0 0">' + esc(cfg.meta.priceNote) + '</div>' : '') + '</div>' +
+     '<div class="uf-fh">Куда отправить заказ</div><div class="uf-fin">' + channels().map((c, i) => '<a' + (i ? '' : ' class="go"') + ' data-fin="' + c.k + '" href="' + esc(c.href) + '"' + (c.k === 'mail' ? '' : ' target="_blank" rel="noopener"') + '>' + esc(c.l) + '</a>').join('') + '<button type="button" data-fin="copy">Только скопировать текст</button></div><div class="uf-ok" id="ufok" role="status"></div>' +
+     '<div class="uf-info">' + esc(cfg.meta.after) + '</div>';
+   } else if(S[st.i]){
+    const s = S[st.i];
+    h += '<h2>' + esc(s.t) + '</h2>' + (s.h ? '<p class="uf-lead">' + esc(s.h) + '</p>' : '');
+    s.items.forEach(q => { if(!shown(q.showIf, st.ans)) return; h += q.type === 'cart' ? cartHtml(q) : qHtml(q, st.ans, st.other, q.id, q.id); });
+   } else h += '<p class="uf-lead">В форме пока нет вопросов.</p>';
+   h += '</div><div class="uf-nav">' + (st.i > 0 || st.done ? '<button type="button" data-nav="back">Назад</button>' : '') +
+    (st.done ? '' : '<button type="button" class="go" data-nav="next">' + (st.i >= S.length - 1 ? 'Проверить заказ' : 'Дальше') + '</button>') + '</div>' +
+    '<div class="uf-f">' + esc(cfg.meta.footer) + '</div>';
+   root.innerHTML = '<div class="uf">' + h + '</div>';
+  }
+  function setPath(key, fn){
+   const p = key.split('|');
+   if(p.length === 1) return fn(st.ans, p[0], st.other);
+   const it = (st.ans[p[0]]||[])[+p[1]]; if(it) fn(it.f, p[2], it.o || (it.o = {}));
+  }
+  function toTop(){ root.scrollTop = 0; if(opt.standalone) window.scrollTo(0, 0); }
+  function msg(t){ const e = root.querySelector('#ufok'); if(e) e.textContent = t; }
+  root.addEventListener('click', e => {
+   const b = e.target.closest('button,a[data-fin]'); if(!b || !root.contains(b)) return;
+   const d = b.dataset;
+   if(d.o){ setPath(d.k, (A, id) => { if(d.many){ const a = A[id] = (A[id]||[]).slice(); const i = a.indexOf(d.o); i < 0 ? a.push(d.o) : a.splice(i,1); } else A[id] = A[id] === d.o ? null : d.o; }); delete err[d.k]; draw(); emit(); return; }
+   if(d.addp){ const a = st.ans[d.q] = (st.ans[d.q]||[]).slice(); a.push({u: 'i' + Math.random().toString(36).slice(2,7), pid: d.addp, qty: 1, f: {}, o: {}}); delete err[d.q]; draw(); emit();
+    const its = root.querySelectorAll('.uf-it'); its.length && its[its.length-1].scrollIntoView({block:'nearest'}); return; }
+   if(d.qty){ const it = st.ans[d.q][+d.n]; it.qty = Math.max(1, (it.qty||1) + (+d.qty)); draw(); emit(); return; }
+   if(d.rm != null){ st.ans[d.q].splice(+d.rm, 1); draw(); emit(); return; }
+   if(d.nav === 'back'){ if(st.done) st.done = false; else st.i--; err = {}; draw(); emit(); toTop(); return; }
+   if(d.nav === 'next'){ const S = steps(); if(!check(S[st.i])){ draw(); const x = root.querySelector('.uf-e'); x && x.scrollIntoView({block:'center'}); return; }
+    if(st.i >= S.length - 1) st.done = true; else st.i++; draw(); emit(); toTop(); return; }
+   if(d.fin){
+    const ok = copyText(orderText());
+    if(d.fin === 'wa' || d.fin === 'tg' || d.fin === 'mail') msg('Текст заказа уже вставлен в сообщение: осталось нажать «Отправить»');
+    else if(d.fin === 'vk') msg(ok ? 'Текст заказа скопирован. Вставьте его в сообщение сообществу и отправьте' : 'Выделите текст заказа выше, скопируйте и вставьте в сообщение сообществу');
+    else msg(ok ? 'Скопировано' : 'Не удалось скопировать: выделите текст заказа выше и скопируйте вручную');
+   }
+  });
+  root.addEventListener('input', e => {
+   const t = e.target;
+   if(t.dataset.t) setPath(t.dataset.t, (A, id) => { A[id] = t.value; });
+   if(t.dataset.ok){ const k = t.dataset.ok, p = k.split('|');
+    if(p.length === 1) st.other[k] = t.value;
+    else { const it = (st.ans[p[0]]||[])[+p[1]]; if(it) (it.o || (it.o = {}))[p[2]] = t.value; } }
+   emit();
+  });
+  draw();
+  return {redraw(c){ if(c) cfg = c; err = {}; draw(); }, reset(){ st = {i:0, ans:{}, other:{}, done:false}; err = {}; draw(); emit(); }, state: () => st};
+ }
+ return {mount, esc};
+})();
+</script>
+
+<script id="tpls" data-own>
+/* Три шаблона формы, собранные по переписке сообщества. */
+window.TPLS = (function(){
+ const W = ['2','2,5','3','4','5','6','7','8','10'];
+ const weights = (extra) => W.map(w => ({id: 'w' + w.replace(',','_'), l: w === '3' ? '3 г, стандарт' : w + ' г'})).concat(extra || []);
+ const META = {
+  brand: 'Урал FISHka · снасти на рипуса',
+  intro: 'Здравствуйте! Подберу снасти не просто на рипуса, а под вашу рыбалку: водоём, глубину и привычки. Пара минут, и заказ у меня 🤝',
+  check: 'Проверьте и отправьте заказ удобным способом. Я отвечу и подтвержу заказ.',
+  after: 'Как дальше: подтвержу заказ и срок, обычно около недели (в декабре очередь).\nПредоплату не беру. Когда заказ готов, пришлю номер накладной, после этого оплата переводом на карту или по ссылке. При самовывозе можно наличными.\nСамовывоз: Челябинск, Энгельса 50, в будни с 11:00, лучше позвонить заранее.\nТелефон: +7 (951) 776-09-77.',
+  footer: 'Урал FISHka · снасти ручной работы · Челябинск · НЧНХ!',
+  orderHead: 'Здравствуйте! Заказ с формы:',
+  vk: 'https://vk.com/write-200745814',
+  wa: '',
+  tg: '',
+  email: '',
+  prices: true,
+  priceNote: 'Цены ориентировочные, без доставки. Точную сумму подтвержу в сообщении.'
+ };
+ const WTIP = 'Хлопушка регулируется примерно ±1 г (на тяжёлых весах ±2 г). Нужны разные веса — добавьте ещё один хлыстик.';
+ const tipQ = {id:'f_tip', type:'one', l:'Кончик хлыста', short:'кончик', opts:[
+  {id:'t_std', l:'Как обычно'},
+  {id:'t_clip', l:'Удлинённый тюльпан «скрепка»'},
+  {id:'t_ring', l:'Круглое кольцо'},
+  {id:'t_met', l:'Металлическое кольцо со вставкой', h:'Прочнее, не колется при подсечке'}]};
+ const wQ = (podbor) => ({id:'f_w', type:'one', req:true, l:'Под какой вес грузика настроить хлопушку', short:'вес', h:WTIP,
+  opts: weights([{id:'w_oth', l:'Другой', other:true, ph:'Например, 3,5 г'}].concat(podbor ? [{id:'w_pod', l:'Подберите сами', tip:'Подберу по водоёму и глубине. Напишите их в пожеланиях в конце.'}] : []))});
+ const PRODUCTS = [
+  {id:'rod', name:'Удочка с хлопушкой', price:1200, h:'Делаю сам и настраиваю хлопушку под ваш вес груза, чтобы видно было даже осторожную поклёвку', fields:[
+   {id:'f_model', type:'one', req:true, l:'Модель', short:'', opts:[
+    {id:'m_razb', l:'Разборная с хлопушкой', price:1200, h:'Хлыстик снимается: можно ставить другой под другой вес'},
+    {id:'m_light', l:'Облегчённая неразборная', price:2300, h:'Тормоз катушки верхним винтом'},
+    {id:'m_dbl', l:'Неразборная с двойным тормозом', price:2500, h:'Барашек сверху и боковой курковый тормоз'},
+    {id:'m_dblr', l:'Разборная с двойным тормозом', price:2700, h:'Двойной тормоз и сменный хлыст'},
+    {id:'m_slow', l:'С пружинным кивком: медленное опускание', price:2400, h:'Пружина без карбоновой вставки, кивок опускается плавно'},
+    {id:'m_help', l:'Не знаю, посоветуйте', tip:'Подберу модель сам и напишу варианты.'}]},
+   wQ(true), tipQ,
+   {id:'f_color', type:'one', l:'Цвет', short:'цвет', opts:[
+    {id:'c_any', l:'Любой'},{id:'c_black', l:'Чёрный'},{id:'c_red', l:'Красный'},{id:'c_or', l:'Оранжевый'},{id:'c_gr', l:'Зелёный'},{id:'c_bl', l:'Голубой'},{id:'c_vi', l:'Фиолетовый'},{id:'c_oth', l:'Другой', other:true}]},
+   {id:'f_line', type:'one', l:'На удочке будет', short:'', h:'Под плетёнку делаю хлыст мягче', opts:[
+    {id:'l_mono', l:'Леска'},{id:'l_braid', l:'Плетёнка'},{id:'l_na', l:'Не знаю'}]}]},
+  {id:'whip', name:'Хлыстик с хлопушкой (без удочки)', price:750, h:'Подходит к нашим удочкам. Для своей удочки проверьте входное отверстие.', fields:[
+   wQ(false), tipQ,
+   {id:'f_sl', type:'one', req:true, l:'Втулка вашей удочки', short:'втулка', h:'Наши втулки 8 мм', opts:[
+    {id:'s8', l:'8 мм / удочка от вас'},{id:'s9', l:'9 мм'},{id:'s_oth', l:'Другая', other:true, ph:'Например, 6 мм', tip:'Напишу, получится ли подогнать.'},{id:'s_na', l:'Не знаю', tip:'Измерьте отверстие под хлыст. Если не получится, пришлите фото удочки в сообщении.'}]}]},
+  {id:'gar', name:'Гирлянда', price:385, h:'Вяжу под вес вашей хлопушки, чтобы удочка и гирлянда работали в паре', fields:[
+   {id:'g_n', type:'one', req:true, l:'Сколько крючков', short:'', opts:[
+    {id:'n7', l:'7 крючков', price:385},{id:'n10', l:'10 крючков', price:550},{id:'n_oth', l:'Другое число', other:true, ph:'Например, 5', tip:'Считаю 50 ₽ за крючок.'}]},
+   {id:'g_w', type:'one', req:true, l:'Вес груза', short:'груз', opts:[{id:'gw_rod', l:'Под вес моей хлопушки', ref:'f_w'}].concat(weights([{id:'gw_oth', l:'Другой', other:true}]))},
+   {id:'g_hk', type:'one', l:'Крючки', short:'крючки', opts:[
+    {id:'h_any', l:'На ваш выбор, самые рабочие'},{id:'h_red', l:'Красные'},{id:'h_pink', l:'Розовые кованые'},{id:'h_gold', l:'Золотые кованые'},{id:'h_blk', l:'Чёрные тонкие'},{id:'h_sil', l:'Серебро'},{id:'h_ik', l:'Owner Ikura'},{id:'h_kp', l:'Owner Kappa'},{id:'h_oth', l:'Другие', other:true}]},
+   {id:'g_b', type:'one', l:'Бисер', short:'', opts:[
+    {id:'b_no', l:'Без бисера'},{id:'b_yes', l:'С бисером', price:650, tip:'С бисером ставлю груз не меньше 3 г.'},{id:'b_alt', l:'Через один: крючок, бисер, крючок', price:600}]},
+   {id:'g_l', type:'one', l:'Длина поводка', short:'поводок', opts:[
+    {id:'p5', l:'5 см (стандарт)'},{id:'p4', l:'4 см'},{id:'p6', l:'6 см'},{id:'p7', l:'7 см'},{id:'p_oth', l:'Другая', other:true}]}]},
+  {id:'feed', name:'Кормушка', price:530, h:'', fields:[
+   {id:'k_s', type:'one', req:true, l:'Размер', short:'', opts:[
+    {id:'k45', l:'Малая, 45 г'},{id:'k60', l:'Средняя, 60 г', h:'Самая ходовая'},{id:'k80', l:'Большая, 80 г', h:'Для окуня и леща, для стартового закорма'},{id:'k_na', l:'Подберите'}]}]},
+  {id:'bag', name:'Сумка или кофр', price:380, h:'Удочки и гирлянды доедут до лунки целыми и не запутаются', fields:[
+   {id:'b_t', type:'one', req:true, l:'Что именно', short:'', opts:[
+    {id:'bt_case', l:'Сумка-чехол', price:380, h:'До 5–6 удочек и гирлянды'},{id:'bt_zip', l:'Сумка на молнии', price:380},{id:'bt_hard', l:'Жёсткий кофр', price:1750}]}]},
+  {id:'light', name:'Подлёдная подсветка', price:0, h:'Собирает рыбу под лункой, особенно в сумерках и в мутной воде. Наличие и цену скажу в сообщении.', fields:[
+   {id:'li', type:'one', l:'Какая нужна', short:'', opts:[
+    {id:'li_max', l:'Мощная, с регулятором и линзой'},{id:'li_s', l:'Попроще'},{id:'li_h', l:'Посоветуйте'}]}]},
+  {id:'misc', name:'Мелочи', price:0, h:'То, что часто забывают докупить: перышки, икра, леска, дип', fields:[
+   {id:'x', type:'one', req:true, l:'Что положить', short:'', opts:[
+    {id:'x_f', l:'Перышки, набор 3 шт', price:50},{id:'x_e', l:'Силиконовая икра, 4 цвета', price:250},{id:'x_l22', l:'Леска ULTRON 0,22, 100 м', price:350},{id:'x_l28', l:'Леска ULTRON 0,28, 100 м', price:350},
+    {id:'x_d', l:'Дип-спрей (креветка или криль)', price:150},{id:'x_p', l:'Прикормка', price:120},{id:'x_k', l:'Боковой кивок', price:450},{id:'x_oth', l:'Другое', other:true}]}]}
+ ];
+ const DELIV = (withOzon) => [
+  {id:'q_dl', type:'one', req:true, l:'Как получить заказ', short:'Получение', opts:[
+   {id:'d_self', l:'Заберу сам: Челябинск, Энгельса 50', h:'Будни с 11:00, лучше позвонить заранее'},
+   {id:'d_sdek', l:'СДЭК', h:'Обычно 200–350 ₽ с упаковкой, 1–3 дня'}]
+   .concat(withOzon ? [{id:'d_ozon', l:'Озон', h:'Около 200 ₽, нужно приложение Озон'}] : [])
+   .concat([{id:'d_post', l:'Почта России', h:'Дольше, а СДЭК обычно не дороже'}])},
+  {id:'q_city', type:'text', req:true, l:'Город и пункт выдачи', short:'Куда', ph:'Например, Екатеринбург, СДЭК на Шаумяна', showIf:{q:'q_dl', any:['d_sdek','d_ozon','d_post']}},
+  {id:'q_fio', type:'text', req:true, l:'ФИО получателя', short:'Получатель', h:'Нужно для накладной. Паспорт не нужен.', showIf:{q:'q_dl', any:['d_sdek','d_ozon','d_post']}}
+ ];
+ const CONTACT = [
+  {id:'q_name', type:'text', req:true, l:'Как к вам обращаться', short:'Имя', ph:'Имя'},
+  {id:'q_how', type:'one', req:true, l:'Как с вами связаться', short:'Связь', opts:[
+   {id:'c_vk', l:'Отвечу в сообщениях ВК', tip:'Если профиль закрыт, я не смогу написать вам первым. Лучше оставьте телефон.'},
+   {id:'c_call', l:'Позвоните'},{id:'c_wa', l:'WhatsApp'},{id:'c_tg', l:'Telegram'}]},
+  {id:'q_ph', type:'phone', req:true, l:'Телефон', short:'Телефон', ph:'+7 …', showIf:{q:'q_how', any:['c_call','c_wa','c_tg']}}
+ ];
+ const DATE = {id:'q_when', type:'one', l:'Когда нужно', short:'Срок', opts:[
+  {id:'w_no', l:'Не срочно'},{id:'w_wk', l:'К ближайшим выходным', tip:'В сезон очередь около недели. Постараюсь, но напишу честно, если не успеваю.'},{id:'w_dt', l:'К дате', other:true, ph:'Например, к 10 января'}]};
+ const NOTE = {id:'q_note', type:'long', l:'Пожелания', short:'Пожелания', ph:'Например: как у друга, но с красной катушкой; длина хлыста 30 см'};
+ const clone = o => JSON.parse(JSON.stringify(o));
+ const KIT = {id:'q_kit', type:'many', req:true, l:'В комплект', short:'Комплект', opts:[
+  {id:'k_rod', l:'Удочка с хлопушкой'},{id:'k_whip', l:'Запасной хлыстик на другой вес', h:'Чтобы ловить и на лёгкий, и на тяжёлый груз'},
+  {id:'k_gar', l:'Гирлянды под эти веса'},{id:'k_feed', l:'Кормушка'},{id:'k_bag', l:'Сумка-чехол'},{id:'k_light', l:'Подлёдная подсветка'},{id:'k_misc', l:'Перышки, икра, леска'}]};
+ const PEOPLE = {id:'q_n', type:'one', l:'На сколько человек', short:'Человек', opts:[{id:'n1', l:'Для себя'},{id:'n2', l:'На двоих'},{id:'n3', l:'Больше', other:true}]};
+ const BUD = {id:'q_bud', type:'one', l:'Бюджет', short:'Бюджет', h:'Цена комплекта зависит от того, что в него войдёт. Скажите ориентир, и я подберу лучшее в эти деньги.', opts:[
+  {id:'bd1', l:'До 2 000 ₽'},{id:'bd2', l:'2 000–4 000 ₽'},{id:'bd3', l:'4 000–7 000 ₽'},{id:'bd5', l:'Предложите два варианта: подороже и подешевле'},{id:'bd4', l:'Не важно, главное качество'}]};
+ return [
+  {id:'full', name:'Подробная', about:'Всё, что мастер уточняет в переписке: модель, вес каждой хлопушки, кончик, втулку, гирлянды, доставку и срок. Цены считаются на ходу.',
+   pts:['Три пути: сам, с подсказками или «соберите комплект за меня»','Корзина: у каждой позиции свои настройки','Отдельный шаг «Что ещё пригодится» перед доставкой'],
+   cfg:{meta:clone(META), products:clone(PRODUCTS), steps:[
+    {id:'s1', t:'С чего начнём?', h:'', items:[
+     {id:'q_start', type:'one', req:true, l:'Вы знаете, что нужно?', short:'Подбор', opts:[
+      {id:'st_know', l:'Знаю, что нужно: соберу заказ сам', h:'Выберете модель, вес и цвет, цена видна сразу'},
+      {id:'st_help', l:'Помогите подобрать', h:'Новичок или сомневаетесь: задам пару вопросов о рыбалке и подскажу'},
+      {id:'st_kit', l:'Соберите готовый комплект за меня', h:'Скажете, что нужно и какой бюджет. Предложу варианты, можно и подешевле без потери качества'}]}]},
+    {id:'s2', t:'О вашей рыбалке', h:'От водоёма и глубины зависит, под какой вес настраивать хлопушку.', showIf:{q:'q_start', any:['st_help','st_kit']}, items:[
+     {id:'q_lake', type:'one', l:'Где будете ловить', short:'Водоём', opts:[
+      {id:'lk_uv', l:'Увильды', h:'Обычно 3–5 г; в глухозимье 2–4, при активном клёве 5–7'},
+      {id:'lk_ing', l:'Инголь', h:'Часто берут лёгкие веса'},
+      {id:'lk_tur', l:'Тургояк', h:'Огрузка больше, до 10 г'},
+      {id:'lk_oth', l:'Другой водоём', other:true, ph:'Например, Иртяш'},
+      {id:'lk_na', l:'Пока не знаю'}]},
+     {id:'q_depth', type:'one', l:'Глубина', short:'Глубина', opts:[
+      {id:'dp1', l:'До 15 м'},{id:'dp2', l:'15–25 м'},{id:'dp3', l:'25–35 м', tip:'На такой глубине обычно берут второй хлыст потяжелее.'},{id:'dp4', l:'Глубже 35 м'},{id:'dp_na', l:'Не знаю'}]},
+     {id:'q_exp', type:'one', l:'Опыт', short:'Опыт', opts:[
+      {id:'ex1', l:'Первый раз', tip:'Новичку советую удочку на 4–5 г и гирлянды под тот же вес. Лучше иметь два веса: лёгкий и потяжелее.'},
+      {id:'ex2', l:'Ловил на чужие снасти'},{id:'ex3', l:'Ловлю давно'}]}]},
+    {id:'s_kit', t:'Какой комплект собрать', h:'Отметьте, что нужно. Остальное подберу сам и напишу цену по каждой позиции.', showIf:{q:'q_start', any:['st_kit']}, items:[KIT, PEOPLE, BUD]},
+    {id:'s3', t:'Состав заказа', h:'Добавьте позиции и настройте каждую. Если в заказе две хлопушки разного веса, добавьте их отдельно.', showIf:{q:'q_start', any:['st_know','st_help']}, items:[
+     {id:'q_cart', type:'cart', req:true, l:'Что положить', h:'', prods:['rod','whip','gar','feed']}]},
+    {id:'s_more', t:'Что ещё пригодится', h:'Необязательно: если ничего не нужно, нажмите «Дальше».', showIf:{q:'q_start', any:['st_know','st_help']}, items:[
+     {id:'q_more', type:'cart', l:'Добавить к заказу', short:'Дополнительно', h:'', prods:['bag','light','misc']}]},
+    {id:'s4', t:'Получение', h:'', items: DELIV(true).concat([DATE])},
+    {id:'s5', t:'Контакты', h:'', items: CONTACT.concat([NOTE])}]}},
+  {id:'quick', name:'Короткая', about:'Минимум вопросов, без которых заказ не сделать: что, на какой вес, как получить. Подходит постоянным клиентам.',
+   pts:['Два шага','Только обязательные вопросы','Остальное в пожеланиях'],
+   cfg:{meta:clone(META), products:clone(PRODUCTS).filter(p => ['rod','whip','gar'].includes(p.id)).map(p => { p.fields = p.fields.filter(f => f.req); return p; }), steps:[
+    {id:'s1', t:'Что нужно', h:'Добавьте позиции. Вес гирлянды обычно такой же, как у хлопушки.', items:[
+     {id:'q_cart', type:'cart', req:true, l:'Состав заказа', prods:['rod','whip','gar']}, NOTE]},
+    {id:'s2', t:'Получение и контакты', h:'', items: DELIV(true).concat(CONTACT)}]}},
+  {id:'novice', name:'Подбор для новичка', about:'Без выбора товаров: клиент рассказывает о рыбалке и бюджете, мастер сам собирает комплект и называет цену.',
+   pts:['Водоём, глубина, рыба, бюджет','Отметить, что нужно в комплекте','Цены не показываются'],
+   cfg:{meta:Object.assign(clone(META), {prices:false, intro:'Здравствуйте! Расскажите о рыбалке, и я соберу для вас комплект на рипуса 🤝'}), products:[], steps:[
+    {id:'s1', t:'О вашей рыбалке', h:'Под это я настрою хлопушки и гирлянды.', items:[
+     {id:'q_lake', type:'one', req:true, l:'Где будете ловить', short:'Водоём', opts:[
+      {id:'lk_uv', l:'Увильды'},{id:'lk_ing', l:'Инголь'},{id:'lk_tur', l:'Тургояк'},{id:'lk_oth', l:'Другой водоём', other:true},{id:'lk_na', l:'Пока не знаю'}]},
+     {id:'q_depth', type:'one', l:'Глубина', short:'Глубина', opts:[
+      {id:'dp1', l:'До 15 м'},{id:'dp2', l:'15–25 м'},{id:'dp3', l:'25–35 м'},{id:'dp4', l:'Глубже 35 м'},{id:'dp_na', l:'Не знаю'}]},
+     {id:'q_fish', type:'many', l:'Кого ловите', short:'Рыба', opts:[
+      {id:'fs_r', l:'Рипус'},{id:'fs_s', l:'Сиг'},{id:'fs_ch', l:'Сорога, чебак'},{id:'fs_l', l:'Лещ'},{id:'fs_o', l:'Другая', other:true}]},
+     {id:'q_exp', type:'one', req:true, l:'Опыт', short:'Опыт', opts:[{id:'ex1', l:'Первый раз'},{id:'ex2', l:'Ловил на чужие снасти'},{id:'ex3', l:'Ловлю давно'}]}]},
+    {id:'s2', t:'Что собрать', h:'Отметьте всё, что нужно. Остальное подберу сам.', items:[
+     clone(KIT), clone(PEOPLE), clone(BUD)]},
+    {id:'s3', t:'Получение и контакты', h:'', items: DELIV(true).concat([DATE]).concat(CONTACT).concat([NOTE])}]}}
+ ];
+})();
+</script>
+
+<script data-own>
+window.ufRepo = function(){
+ const m = /^([^.]+)\.github\.io$/.exec(location.hostname);
+ if(!m) return null;
+ const parts = location.pathname.split('/').filter(Boolean);
+ const repo = parts.length && !/\.html$/.test(parts[0]) ? parts[0] : m[1] + '.github.io';
+ return {o: m[1], r: repo, api: 'https://api.github.com/repos/' + m[1] + '/' + repo + '/contents/config.json'};
+};
+window.ufLoad = async function(token){
+ const R = ufRepo();
+ if(R){ try { const h = {Accept: 'application/vnd.github.raw+json'}; if(token) h.Authorization = 'Bearer ' + token;
+  const r = await fetch(R.api, {headers: h, cache: 'no-store'}); if(r.ok) return JSON.parse(await r.text()); } catch(_) {} }
+ try { const r = await fetch('config.json?t=' + Date.now(), {cache: 'no-store'}); if(r.ok) return await r.json(); } catch(_) {}
+ return null;
+};
+</script>
+<script data-own>
+{
+const $ = id => document.getElementById(id);
+const esc = UF.esc;
+const TYPES = {one:'Один вариант', many:'Несколько вариантов', text:'Строка', long:'Абзац текста', phone:'Телефон', date:'Дата', cart:'Корзина товаров'};
+
+/* Исходник страницы: нужен, чтобы сохранять настройки внутрь неё. */
+const SRC = (() => {
+ const pick = el => { const c = el.cloneNode(true); [...c.children].forEach(x => { if(!x.hasAttribute('data-own')) x.remove(); }); return c; };
+ return {head: pick(document.head), body: pick(document.body)};
+})();
+let artifact = null, downloads = null;
+async function cap(name){
+ try { const u = window.claude && window.claude.use; if(!u) return null;
+  return await Promise.race([u(name), new Promise(r => setTimeout(() => r(null), 20000))]); } catch(_) { return null; }
+}
+
+const GH = !!ufRepo();
+let saved = null;
+try { saved = JSON.parse($('cfg').textContent); } catch(_) {}
+let S = {cfg: saved || JSON.parse(JSON.stringify(TPLS[0].cfg)), tab:'steps', open:{}, tplUsed: saved ? '' : 'full'};
+let hist = [], fut = [], lastSaved = saved ? JSON.stringify(S.cfg) : '';
+
+try { const d = localStorage.getItem('uf-draft'); if(d){ const o = JSON.parse(d); if(o && o.base === lastSaved && o.cfg){ S.cfg = o.cfg; S.tplUsed = ''; } } } catch(_) {}
+
+const uid = p => p + Math.random().toString(36).slice(2, 7);
+function get(path){ return path.split('.').reduce((o, k) => o == null ? o : o[k], S.cfg); }
+function parentOf(path){ const p = path.split('.'); const k = p.pop(); return [get(p.join('.')), k]; }
+function snap(){ hist.push(JSON.stringify(S.cfg)); if(hist.length > 80) hist.shift(); fut = []; }
+let tmr = 0;
+function changed(structural){
+ if(structural) drawEd();
+ clearTimeout(tmr); tmr = setTimeout(() => { prev.redraw(S.cfg); persist(); }, structural ? 0 : 180);
+ status();
+}
+function persist(){
+ try { localStorage.setItem('uf-draft', JSON.stringify({base:lastSaved, cfg:S.cfg})); } catch(_) {}
+ window.claude?.hot?.snapshot?.(() => ({cfg:S.cfg, base:lastSaved, tab:S.tab, pst:prev.state()}));
+}
+function status(){
+ const dirty = JSON.stringify(S.cfg) !== lastSaved;
+ $('state').textContent = !lastSaved ? 'Форма ещё не сохранена' : dirty ? 'Есть несохранённые изменения' : 'Всё сохранено';
+ $('undo').disabled = !hist.length; $('redo').disabled = !fut.length;
+}
+function toast(t){ const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2600); }
+let askCb = null;
+function ask(t, x, cb, yes){ $('mt').textContent = t; $('mx').textContent = x; $('myes').textContent = yes || 'Да'; askCb = cb; $('modal').classList.add('on'); $('myes').focus(); }
+$('mno').onclick = () => $('modal').classList.remove('on');
+$('myes').onclick = () => { $('modal').classList.remove('on'); askCb && askCb(); };
+
+/* Все вопросы до данного места: для условий «показывать, если». */
+function earlierQs(si, qi){
+ const out = [];
+ S.cfg.steps.forEach((s, a) => s.items.forEach((q, b) => { if(a < si || (a === si && b < qi)) if(q.type === 'one' || q.type === 'many' || q.type === 'cart') out.push(q); }));
+ return out;
+}
+function condHtml(path, q, pool, isCart){
+ const c = q.showIf || {};
+ const src = pool.find(x => x.id === c.q);
+ const list = src ? (src.type === 'cart' ? (src.prods||[]).map(id => { const p = S.cfg.products.find(p => p.id === id); return p && {id, l: 'в корзине: ' + p.name}; }).filter(Boolean) : src.opts || []) : [];
+ return '<div class="cond"><label class="f" for="c_' + esc(path) + '">Показывать</label>' +
+  '<select class="t" id="c_' + esc(path) + '" data-cond="' + esc(path) + '"><option value="">всегда</option>' +
+  pool.map(x => '<option value="' + esc(x.id) + '"' + (x.id === c.q ? ' selected' : '') + '>только если ответ на «' + esc(x.l) + '»</option>').join('') + '</select>' +
+  (src ? '<div class="chk">' + list.map(o => '<label><input type="checkbox" data-condo="' + esc(path) + '" value="' + esc(o.id) + '"' + ((c.any||[]).includes(o.id) ? ' checked' : '') + '> ' + esc(o.l) + '</label>').join('') + '</div>' +
+   ((c.any||[]).length ? '' : '<p class="note">Отметьте хотя бы один ответ, иначе вопрос показывается всегда.</p>') : '') + '</div>';
+}
+function qEditor(path, q, pool, inProduct){
+ const open = S.open[path];
+ const kinds = Object.entries(TYPES).filter(([k]) => !(inProduct && k === 'cart'));
+ const cnt = (q.opts||[]).length;
+ let h = '<div class="q' + (open ? ' open' : '') + '"><div class="qh"><div class="ttl" data-tog="' + esc(path) + '" role="button" tabindex="0" aria-expanded="' + !!open + '">' + esc(q.l || 'Без названия') +
+  (q.req ? '<span class="tag">обязательный</span>' : '') + (q.showIf && q.showIf.q && (q.showIf.any||[]).length ? '<span class="tag c">с условием</span>' : '') +
+  '<small>' + esc(TYPES[q.type]) + (cnt ? ' · ' + cnt + ' вар.' : '') + '</small></div>' +
+  '<button class="ib" type="button" data-act="up" data-p="' + esc(path) + '" aria-label="Выше">↑</button><button class="ib" type="button" data-act="down" data-p="' + esc(path) + '" aria-label="Ниже">↓</button><button class="ib del" type="button" data-act="del" data-p="' + esc(path) + '" aria-label="Удалить">✕</button></div>';
+ if(!open) return h + '</div>';
+ h += '<div class="row"><div class="grow"><label class="f" for="l_' + esc(path) + '">Вопрос</label><input class="t" id="l_' + esc(path) + '" data-path="' + esc(path) + '.l" value="' + esc(q.l) + '"></div>' +
+  '<div style="flex:0 1 210px"><label class="f" for="ty_' + esc(path) + '">Тип ответа</label><select class="t" id="ty_' + esc(path) + '" data-type="' + esc(path) + '">' + kinds.map(([k, v]) => '<option value="' + k + '"' + (k === q.type ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></div></div>' +
+  '<label class="f" for="h_' + esc(path) + '">Подсказка под вопросом</label><input class="t" id="h_' + esc(path) + '" data-path="' + esc(path) + '.h" value="' + esc(q.h || '') + '" placeholder="Необязательно">' +
+  '<div class="row" style="margin-top:6px"><label class="sw"><input type="checkbox" data-req="' + esc(path) + '"' + (q.req ? ' checked' : '') + '> Обязательный</label>' +
+  '<div class="grow"><label class="f" for="sh_' + esc(path) + '">Как назвать в тексте заказа</label><input class="t" id="sh_' + esc(path) + '" data-path="' + esc(path) + '.short" value="' + esc(q.short ?? '') + '" placeholder="' + (inProduct ? 'Пусто: только ответ' : 'Как вопрос') + '"></div></div>';
+ if(q.type === 'text' || q.type === 'long' || q.type === 'phone') h += '<label class="f" for="ph_' + esc(path) + '">Пример в пустом поле</label><input class="t" id="ph_' + esc(path) + '" data-path="' + esc(path) + '.ph" value="' + esc(q.ph || '') + '">';
+ if(q.type === 'one' || q.type === 'many'){
+  h += '<label class="f">Варианты: название · пояснение · цена, ₽ (если вариант задаёт цену позиции)</label><div class="opts">' + (q.opts||[]).map((o, i) => {
+   const op = path + '.opts.' + i;
+   return '<div><div class="opt"><input class="t" aria-label="Вариант" data-path="' + esc(op) + '.l" value="' + esc(o.l) + '"><input class="t oh" aria-label="Пояснение" data-path="' + esc(op) + '.h" value="' + esc(o.h || '') + '" placeholder="Пояснение"><input class="t" aria-label="Цена" inputmode="numeric" data-num="1" data-path="' + esc(op) + '.price" value="' + esc(o.price || '') + '" placeholder="₽">' +
+    '<div class="row" style="gap:4px;flex-wrap:nowrap"><button class="ib" type="button" data-act="up" data-p="' + esc(op) + '" aria-label="Выше">↑</button><button class="ib del" type="button" data-act="del" data-p="' + esc(op) + '" aria-label="Удалить вариант">✕</button></div></div>' +
+    '<div class="row" style="margin:2px 0 6px"><label class="sw" style="font-size:14px"><input type="checkbox" data-flag="' + esc(op) + '"' + (o.other ? ' checked' : '') + '> клиент пишет свой ответ</label>' +
+    '<input class="t grow" style="min-height:38px;font-size:14.5px" aria-label="Совет при выборе" data-path="' + esc(op) + '.tip" value="' + esc(o.tip || '') + '" placeholder="Совет, который появится при выборе (необязательно)">' + imgCtl(op, o.img) + '</div></div>';
+  }).join('') + '</div><button class="add" type="button" data-act="addopt" data-p="' + esc(path) + '">+ Вариант ответа</button>';
+ }
+ if(q.type === 'cart'){
+  h += '<label class="f">Какие товары можно добавить</label><div class="chk">' + S.cfg.products.map(p => '<label><input type="checkbox" data-cartp="' + esc(path) + '" value="' + esc(p.id) + '"' + ((q.prods||[]).includes(p.id) ? ' checked' : '') + '> ' + esc(p.name) + '</label>').join('') + '</div><p class="note">Сами товары, их настройки и цены — во вкладке «Товары и цены».</p>';
+ }
+ h += condHtml(path, q, pool);
+ return h + '</div>';
+}
+function imgCtl(path, img, big){
+ return img ? '<span class="imgc"><img src="' + esc(img) + '" alt="Фото"' + (big ? ' class="big"' : '') + '><button class="ib del" type="button" data-imgdel="' + esc(path) + '" aria-label="Убрать фото">✕ фото</button></span>'
+  : '<button class="ib" type="button" data-img="' + esc(path) + '">+ Фото</button>';
+}
+function pickImg(path){
+ const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+ inp.onchange = () => { const f = inp.files && inp.files[0]; if(!f) return;
+  const url = URL.createObjectURL(f), im = new Image();
+  im.onload = () => { const k = Math.min(1, 640 / Math.max(im.width, im.height)); const c = document.createElement('canvas');
+   c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+   URL.revokeObjectURL(url); snap(); get(path).img = c.toDataURL('image/jpeg', 0.74); changed(true); toast('Фото добавлено. Не забудьте «Сохранить»'); };
+  im.onerror = () => { URL.revokeObjectURL(url); toast('Не получилось открыть это фото. Попробуйте JPG или PNG.'); };
+  im.src = url; };
+ inp.click();
+}
+function drawSteps(){
+ let h = '<div class="card"><h3>Шаги и вопросы</h3><p class="note">Нажмите на вопрос, чтобы изменить его. «С условием» значит, что вопрос появляется только после определённого ответа.</p></div>';
+ S.cfg.steps.forEach((s, si) => {
+  const p = 'steps.' + si;
+  const pool = earlierQs(si, 0);
+  h += '<div class="card"><div class="row"><div class="grow"><label class="f" for="st_' + si + '">Шаг ' + (si + 1) + '</label><input class="t" id="st_' + si + '" style="font-weight:700" data-path="' + p + '.t" value="' + esc(s.t) + '"></div>' +
+   '<div class="row" style="align-self:end"><button class="ib" type="button" data-act="up" data-p="' + p + '" aria-label="Шаг выше">↑</button><button class="ib" type="button" data-act="down" data-p="' + p + '" aria-label="Шаг ниже">↓</button><button class="ib del" type="button" data-act="del" data-p="' + p + '" aria-label="Удалить шаг">✕</button></div></div>' +
+   '<label class="f" for="sth_' + si + '">Пояснение к шагу</label><input class="t" id="sth_' + si + '" data-path="' + p + '.h" value="' + esc(s.h || '') + '" placeholder="Необязательно">';
+  if(pool.length) h += '<details' + (s.showIf && s.showIf.q ? ' open' : '') + '><summary class="note" style="cursor:pointer;margin-top:8px">Условие для всего шага</summary>' + condHtml(p, s, pool) + '</details>';
+  s.items.forEach((q, qi) => { h += qEditor(p + '.items.' + qi, q, earlierQs(si, qi)); });
+  h += '<button class="add" type="button" data-act="addq" data-p="' + p + '">+ Вопрос</button></div>';
+ });
+ return h + '<button class="add" type="button" data-act="addstep" style="background:var(--panel)">+ Шаг</button>';
+}
+function drawProds(){
+ let h = '<div class="card"><h3>Товары и цены</h3><p class="note">Товары появляются в вопросе-корзине. У каждого товара свои настройки: клиент заполняет их для каждой добавленной позиции. Если у варианта указана цена, она заменяет цену товара (например, модель удочки или 10 крючков).</p>' +
+  '<label class="sw" style="margin-top:8px"><input type="checkbox" id="prices"' + (S.cfg.meta.prices ? ' checked' : '') + '> Показывать клиенту примерные цены</label></div>';
+ S.cfg.products.forEach((p, pi) => {
+  const pp = 'products.' + pi;
+  h += '<div class="card"><div class="row"><div class="grow"><label class="f" for="pn_' + pi + '">Товар</label><input class="t" id="pn_' + pi + '" style="font-weight:700" data-path="' + pp + '.name" value="' + esc(p.name) + '"></div>' +
+   '<div style="flex:0 0 120px"><label class="f" for="pp_' + pi + '">Цена, ₽</label><input class="t" id="pp_' + pi + '" inputmode="numeric" data-num="1" data-path="' + pp + '.price" value="' + esc(p.price || '') + '"></div>' +
+   '<div class="row" style="align-self:end"><button class="ib" type="button" data-act="up" data-p="' + pp + '" aria-label="Выше">↑</button><button class="ib del" type="button" data-act="del" data-p="' + pp + '" aria-label="Удалить товар">✕</button></div></div>' +
+   '<label class="f" for="ph2_' + pi + '">Пояснение: чем полезен клиенту</label><input class="t" id="ph2_' + pi + '" data-path="' + pp + '.h" value="' + esc(p.h || '') + '" placeholder="Необязательно">' +
+   '<div class="row" style="margin-top:8px">' + imgCtl(pp, p.img, true) + '</div>';
+  (p.fields||[]).forEach((f, fi) => { const pool = (p.fields||[]).slice(0, fi).filter(x => x.type === 'one' || x.type === 'many'); h += qEditor(pp + '.fields.' + fi, f, pool, true); });
+  h += '<button class="add" type="button" data-act="addf" data-p="' + pp + '">+ Настройка товара</button></div>';
+ });
+ return h + '<button class="add" type="button" data-act="addprod" style="background:var(--panel)">+ Товар</button>';
+}
+function drawTexts(){
+ const m = S.cfg.meta;
+ const F = [['brand','Название в шапке','t'],['intro','Приветствие на первом шаге','a'],['check','Текст на экране проверки','a'],['orderHead','Первая строка в тексте заказа','t'],['after','Как дальше: сроки, оплата, самовывоз','a'],['priceNote','Пояснение к ценам','t'],['vk','Ссылка на сообщения сообщества','t'],['wa','WhatsApp мастера: номер телефона','t'],['tg','Telegram мастера: имя пользователя без @','t'],['email','Почта для заказов','t'],['footer','Подпись внизу','t']];
+ return '<div class="card"><h3>Тексты и контакты</h3><p class="note">Текст «Как дальше» отвечает на самые частые вопросы клиентов: про цену, доставку, оплату, адрес и сроки. Кнопки отправки в WhatsApp, Telegram и на почту появятся у клиента, только если заполнено поле. В WhatsApp, Telegram и почту заказ попадает уже вписанным в сообщение, клиенту остаётся нажать «Отправить».</p>' +
+  F.map(([k, l, t]) => '<label class="f" for="m_' + k + '">' + l + '</label>' + (t === 'a' ? '<textarea class="t" id="m_' + k + '" data-path="meta.' + k + '" rows="' + (k === 'after' ? 6 : 2) + '">' + esc(m[k] || '') + '</textarea>' : '<input class="t" id="m_' + k + '" data-path="meta.' + k + '" value="' + esc(m[k] || '') + '">')).join('') + '</div>';
+}
+function drawTpls(){
+ return '<div class="card"><h3>Шаблоны</h3><p class="note">Шаблон заменяет текущую форму целиком. Свою версию перед этим можно скопировать во вкладке «Перенос и выгрузка».</p>' +
+  '<div class="find"><div><b>54</b><span>диалога, где мастер переспрашивает вес хлопушки</span></div><div><b>73</b><span>диалога, ушедших в личку, где заказ легко потерять</span></div><div><b>62</b><span>диалога начинаются с вопроса о цене</span></div><div><b>⅓</b><span>заказов из «Товаров» приходят без веса</span></div></div>' +
+  '<p class="note" style="margin-top:8px">По выгрузке сообщений сообщества, 328 диалогов с 2022 по 2026 год.</p></div>' +
+  '<div class="tpl">' + TPLS.map(t => '<div class="card"><h3>' + esc(t.name) + (S.tplUsed === t.id ? '<span class="tag">сейчас</span>' : '') + '</h3><p class="note">' + esc(t.about) + '</p><ul>' + t.pts.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+  '<div class="row"><button class="btn" type="button" data-tprev="' + t.id + '">Показать справа</button><button class="btn main" type="button" data-tuse="' + t.id + '">Взять за основу</button></div></div>').join('') + '</div>';
+}
+function drawOut(){
+ return '<div class="card"><h3>Сохранить и опубликовать</h3><p class="note">' + (GH ? 'Кнопка «Сохранить» вверху записывает форму на сайт: клиенты увидят изменения примерно через минуту. Ссылка на форму для клиентов: ' + location.href.replace(/admin\.html.*$/, '') : 'Кнопка «Сохранить» вверху записывает форму в эту страницу, и она откроется такой же на любом устройстве.') + ' Черновик между сохранениями хранится в этом браузере.</p></div>' +
+  '<div class="card"><h3>Форма для клиентов отдельной страницей</h3><p class="note">Готовая страница без редактора: её можно выложить на сайт или в Tilda/GitHub Pages и дать ссылку в меню сообщества и в автоответе. Заказ клиент отправляет в ВК, WhatsApp, Telegram или на почту: те способы, что заполнены во вкладке «Тексты и контакты». Клиентам нужна именно ссылка: присланный файл на телефоне или компьютере может не открыться.</p>' +
+  '<div class="row" style="margin-top:10px"><button class="btn main" type="button" id="dl">Скачать HTML</button><button class="btn" type="button" id="cph">Скопировать HTML</button></div></div>' +
+  '<div class="card"><h3>Перенос настроек</h3><p class="note">Скопируйте настройки, чтобы сохранить копию или перенести форму. Вставьте их обратно, чтобы восстановить.</p>' +
+  '<div class="row" style="margin-top:10px"><button class="btn" type="button" id="cpj">Скопировать настройки</button></div>' +
+  '<label class="f" for="pj">Вставить настройки</label><textarea class="t" id="pj" rows="4" placeholder="Вставьте сюда скопированные настройки"></textarea><div class="row" style="margin-top:8px"><button class="btn" type="button" id="lj">Загрузить</button></div></div>' +
+  '<div class="card"><h3>Перенос в Яндекс Формы</h3><p class="note">Ниже та же форма в виде списка: страницы, вопросы, варианты и условия. По нему её можно повторить в Яндекс Формах вручную.</p><pre class="out" id="plan"></pre><div class="row" style="margin-top:8px"><button class="btn" type="button" id="cpp">Скопировать список</button></div></div>';
+}
+function plan(){
+ const L = [];
+ const nm = id => { for(const s of S.cfg.steps) for(const q of s.items) if(q.id === id) return q; return null; };
+ const cond = c => { if(!c || !c.q || !(c.any||[]).length) return ''; const q = nm(c.q); if(!q) return ''; const ls = q.type === 'cart' ? c.any.map(id => (S.cfg.products.find(p => p.id === id)||{}).name) : c.any.map(id => ((q.opts||[]).find(o => o.id === id)||{}).l); return '   ↳ показывать, если «' + q.l + '» = ' + ls.filter(Boolean).join(' или '); };
+ S.cfg.steps.forEach((s, i) => {
+  L.push('Страница ' + (i + 1) + '. ' + s.t); if(s.showIf) { const c = cond(s.showIf); c && L.push(c.replace('   ', '')); }
+  s.items.forEach(q => {
+   L.push('• ' + q.l + (q.req ? ' *' : '') + ' [' + TYPES[q.type] + ']'); const c = cond(q.showIf); c && L.push(c);
+   (q.opts||[]).forEach(o => L.push('   – ' + o.l + (o.other ? ' (свой ответ)' : '')));
+   if(q.type === 'cart') (q.prods||[]).forEach(id => { const p = S.cfg.products.find(p => p.id === id); if(!p) return;
+    L.push('   ▸ ' + p.name + ': количество'); (p.fields||[]).forEach(f => L.push('      ' + f.l + (f.req ? ' *' : '') + ': ' + (f.opts||[]).map(o => o.l).join(' / '))); });
+  });
+  L.push('');
+ });
+ L.push('В Яндекс Формах корзину проще сделать отдельными вопросами для каждого товара («Удочка 1», «Удочка 2», «Гирлянды»), с условием показа по ответу «Что нужно».');
+ return L.join('\n');
+}
+function drawEd(){
+ const t = S.tab;
+ $('ed').innerHTML = t === 'steps' ? drawSteps() : t === 'prods' ? drawProds() : t === 'texts' ? drawTexts() : t === 'tpls' ? drawTpls() : drawOut();
+ document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+ if(t === 'out') $('plan').textContent = plan();
+ status();
+}
+
+/* Правки полей */
+$('ed').addEventListener('input', e => {
+ const el = e.target;
+ if(el.dataset.path){
+  if(!el._snap){ snap(); el._snap = 1; }
+  const [o, k] = parentOf(el.dataset.path);
+  if(o){ o[k] = el.dataset.num ? (el.value.replace(/\D/g, '') ? +el.value.replace(/\D/g, '') : 0) : el.value; }
+  if(/\.l$/.test(el.dataset.path) && !/opts/.test(el.dataset.path)){ const tt = el.closest('.q')?.querySelector('.ttl'); if(tt && tt.firstChild) tt.firstChild.textContent = el.value || 'Без названия'; }
+  changed(false);
+ }
+});
+$('ed').addEventListener('keydown', e => { const t = e.target.closest('[data-tog]'); if(t && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); t.click(); } });
+$('ed').addEventListener('focusout', e => { if(e.target._snap) e.target._snap = 0; });
+$('ed').addEventListener('change', e => {
+ const el = e.target, d = el.dataset;
+ if(d.type){ snap(); const q = get(d.type); q.type = el.value; if((q.type === 'one' || q.type === 'many') && !(q.opts||[]).length) q.opts = [{id:uid('o'), l:'Вариант 1'}, {id:uid('o'), l:'Вариант 2'}]; if(q.type === 'cart' && !q.prods) q.prods = S.cfg.products.map(p => p.id); changed(true); }
+ else if(d.req != null){ snap(); get(d.req).req = el.checked; changed(true); }
+ else if(d.flag){ snap(); get(d.flag).other = el.checked; changed(false); }
+ else if(d.cond){ snap(); const q = get(d.cond); if(el.value) q.showIf = {q: el.value, any: []}; else delete q.showIf; changed(true); }
+ else if(d.condo){ snap(); const q = get(d.condo); const a = q.showIf.any = q.showIf.any || []; const i = a.indexOf(el.value); el.checked ? i < 0 && a.push(el.value) : i >= 0 && a.splice(i, 1); changed(true); }
+ else if(d.cartp){ snap(); const q = get(d.cartp); const a = q.prods = q.prods || []; const i = a.indexOf(el.value); el.checked ? i < 0 && a.push(el.value) : i >= 0 && a.splice(i, 1); changed(false); }
+ else if(el.id === 'prices'){ snap(); S.cfg.meta.prices = el.checked; changed(false); }
+});
+function move(path, dir){ const [arr, k] = parentOf(path); const i = +k, j = i + dir; if(!Array.isArray(arr) || j < 0 || j >= arr.length) return; snap(); [arr[i], arr[j]] = [arr[j], arr[i]];
+ const base = path.slice(0, path.lastIndexOf('.') + 1); const oi = S.open[base + i], oj = S.open[base + j]; S.open[base + i] = oj; S.open[base + j] = oi; changed(true); }
+function refsTo(id){ let n = 0; const walk = q => { if(q.showIf && q.showIf.q === id) n++; }; S.cfg.steps.forEach(s => { walk(s); s.items.forEach(walk); }); return n; }
+$('ed').addEventListener('click', e => {
+ const t = e.target.closest('[data-tog]'); if(t){ S.open[t.dataset.tog] = !S.open[t.dataset.tog]; drawEd(); return; }
+ const b = e.target.closest('button'); if(!b) return; const d = b.dataset;
+ if(d.img) return pickImg(d.img);
+ if(d.imgdel){ snap(); delete get(d.imgdel).img; changed(true); return; }
+ if(d.act === 'up') return move(d.p, -1);
+ if(d.act === 'down') return move(d.p, 1);
+ if(d.act === 'del'){
+  const it = get(d.p); const [arr, k] = parentOf(d.p);
+  const doit = () => { snap(); arr.splice(+k, 1); S.open = {}; changed(true); };
+  const what = /opts\.\d+$/.test(d.p) ? null : /^steps\.\d+$/.test(d.p) ? 'шаг «' + it.t + '» со всеми вопросами' : /^products\.\d+$/.test(d.p) ? 'товар «' + it.name + '»' : 'вопрос «' + it.l + '»';
+  if(!what) return doit();
+  const r = it.id ? refsTo(it.id) : 0;
+  return ask('Удалить ' + what + '?', r ? 'От ответа на него зависят другие вопросы (' + r + '). Они будут показываться всегда.' : 'Это можно отменить кнопкой «Отменить».', doit, 'Удалить');
+ }
+ if(d.act === 'addopt'){ snap(); const q = get(d.p); (q.opts = q.opts || []).push({id:uid('o'), l:'Новый вариант'}); changed(true); return; }
+ if(d.act === 'addq'){ snap(); const s = get(d.p); const n = s.items.push({id:uid('q'), type:'one', l:'Новый вопрос', opts:[{id:uid('o'), l:'Вариант 1'}, {id:uid('o'), l:'Вариант 2'}]}); S.open[d.p + '.items.' + (n - 1)] = true; changed(true); return; }
+ if(d.act === 'addf'){ snap(); const p = get(d.p); const n = (p.fields = p.fields || []).push({id:uid('f'), type:'one', l:'Новая настройка', short:'', opts:[{id:uid('o'), l:'Вариант 1'}, {id:uid('o'), l:'Вариант 2'}]}); S.open[d.p + '.fields.' + (n - 1)] = true; changed(true); return; }
+ if(d.act === 'addstep'){ snap(); S.cfg.steps.push({id:uid('s'), t:'Новый шаг', h:'', items:[{id:uid('q'), type:'text', l:'Новый вопрос'}]}); changed(true); return; }
+ if(d.act === 'addprod'){ snap(); S.cfg.products.push({id:uid('p'), name:'Новый товар', price:0, fields:[]}); changed(true); return; }
+ if(d.tprev){ const t = TPLS.find(x => x.id === d.tprev); prev.redraw(t.cfg); prev.reset(); setM('prev'); toast('Справа шаблон «' + t.name + '». Чтобы вернуться к своей форме, нажмите «Сначала».'); return; }
+ if(d.tuse){ const t = TPLS.find(x => x.id === d.tuse); ask('Взять шаблон «' + t.name + '»?', 'Текущая форма заменится. Это можно отменить кнопкой «Отменить».', () => { snap(); S.cfg = JSON.parse(JSON.stringify(t.cfg)); S.tplUsed = t.id; S.open = {}; prev.reset(); changed(true); toast('Шаблон «' + t.name + '» взят за основу'); }, 'Взять'); return; }
+ if(b.id === 'cpj') return copy(JSON.stringify(S.cfg, null, 1), 'Настройки скопированы');
+ if(b.id === 'cpp') return copy(plan(), 'Список скопирован');
+ if(b.id === 'lj'){ try { const o = JSON.parse($('pj').value); if(!o || !Array.isArray(o.steps) || !o.meta) throw 0; snap(); o.products = o.products || []; S.cfg = o; S.open = {}; prev.reset(); changed(true); toast('Настройки загружены'); } catch(_) { toast('Не получилось прочитать настройки. Проверьте, что вставили их целиком.'); } return; }
+ if(b.id === 'cph') return copy(standalone(), 'HTML скопирован: сохраните его в файл с расширением .html');
+ if(b.id === 'dl') return dl();
+});
+function copy(txt, ok){
+ let m = $('cbox');
+ if(!m){ m = document.createElement('div'); m.className = 'modal'; m.id = 'cbox';
+  m.innerHTML = '<div class="card"><h3 id="cbt"></h3><p class="note">Если не скопировалось само, нажмите в поле, выделите весь текст и скопируйте. На телефоне: долгое нажатие, «Выбрать все», «Скопировать». Или скачайте файлом.</p><textarea class="t" id="cbx" rows="8" readonly></textarea><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" type="button" id="cbdl">Скачать файлом</button><button class="btn main" type="button" id="cbc">Готово</button></div></div>';
+  document.body.appendChild(m); $('cbc').onclick = () => m.classList.remove('on'); }
+ const ta = $('cbx'), set = t => { $('cbt').textContent = t; };
+ ta.value = txt; m.classList.add('on'); ta.focus(); ta.select(); try { ta.setSelectionRange(0, txt.length); } catch(_) {}
+ let done = false; try { done = document.execCommand('copy'); } catch(_) {}
+ set(done ? ok : 'Скопируйте текст из поля');
+ try { navigator.clipboard.writeText(txt).then(() => set(ok), () => {}); } catch(_) {}
+ $('cbdl').onclick = async () => {
+  if(!downloads) downloads = await cap('downloads');
+  if(!downloads){ toast('Скачивание здесь недоступно: скопируйте текст из поля'); return; }
+  const isHtml = /^<!DOCTYPE/.test(txt);
+  try { await downloads.save({filename: isHtml ? 'uralfishka-forma-zakaza.html' : 'nastroyki-formy.txt', data: new Blob([txt], {type: isHtml ? 'text/html' : 'text/plain'})}); } catch(_) { toast('Скачивание отменено'); }
+ };
+}
+function standalone(){
+ const j = JSON.stringify(S.cfg).replace(/</g, '\\u003c');
+ return '<!DOCTYPE html>\n<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(S.cfg.meta.brand) + '</title>' +
+  '<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700;800&display=swap" rel="stylesheet"><style>html,body{margin:0;background:#eef5f9}#app{max-width:560px;margin:0 auto}' + $('formcss').textContent + '</style></head><body><div id="app"></div>' +
+  '<script>' + $('runtime').textContent + '<\/script><script>UF.mount(document.getElementById("app"),' + j + ',{standalone:true});<\/script></body></html>';
+}
+async function dl(){
+ if(!downloads) downloads = await cap('downloads');
+ if(!downloads){ copy(standalone(), 'Скачивание здесь недоступно, поэтому HTML скопирован: сохраните его в файл .html'); return; }
+ try { await downloads.save({filename:'uralfishka-forma-zakaza.html', data: new Blob([standalone()], {type:'text/html'})}); } catch(_) { toast('Скачивание отменено'); }
+}
+
+/* Вкладки, режимы, отмена */
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if(!b) return; S.tab = b.dataset.tab; drawEd(); persist(); });
+function setM(m){ document.body.dataset.m = m; document.querySelectorAll('.mswitch button').forEach(b => b.classList.toggle('main', b.dataset.m === m)); }
+document.querySelector('.mswitch').addEventListener('click', e => { const b = e.target.closest('[data-m]'); b && setM(b.dataset.m); });
+$('undo').onclick = () => { if(!hist.length) return; fut.push(JSON.stringify(S.cfg)); S.cfg = JSON.parse(hist.pop()); changed(true); };
+$('redo').onclick = () => { if(!fut.length) return; hist.push(JSON.stringify(S.cfg)); S.cfg = JSON.parse(fut.pop()); changed(true); };
+addEventListener('keydown', e => { if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); (e.shiftKey ? $('redo') : $('undo')).click(); } });
+$('restart').onclick = () => { prev.redraw(S.cfg); prev.reset(); };
+
+/* Сохранение внутрь страницы */
+$('save').onclick = async () => {
+ if(GH) return ghSave();
+ $('save').disabled = true; $('state').textContent = 'Сохраняю…';
+ persist();
+ if(!artifact) artifact = await cap('artifact');
+ if(!artifact){ $('save').disabled = false; status(); toast('Здесь сохранить не получилось: черновик остался в этом браузере. Откройте страницу на claude.ai в браузере и нажмите «Сохранить» ещё раз.'); return; }
+ const b = SRC.body.cloneNode(true), c = b.querySelector('#cfg');
+ c.textContent = JSON.stringify(S.cfg).replace(/</g, '\\u003c');
+ try { localStorage.setItem('uf-draft', JSON.stringify({base: JSON.stringify(S.cfg), cfg: S.cfg})); } catch(_) {}
+ try { await artifact.publish('<!DOCTYPE html>\n<html lang="ru">\n<head>' + SRC.head.innerHTML + '</head>\n<body data-m="edit">' + b.innerHTML + '</body>\n</html>'); lastSaved = JSON.stringify(S.cfg); $('save').disabled = false; status(); toast('Сохранено'); }
+ catch(err){ $('save').disabled = false; status(); const code = String(err && (err.code || err.message) || err);
+  toast(/not_(granted|writer)/.test(code) ? 'Сохранять может только владелец страницы' : /conflict/.test(code) ? 'Страницу только что сохранили в другом окне. Обновите её.' : 'Не сохранилось (' + code + '). Попробуйте ещё раз.'); }
+};
+
+/* Запуск */
+const prev = UF.mount($('prev'), S.cfg, {onState: () => persist()});
+function start(d){
+ if(d && d.cfg && d.base === lastSaved){ S.cfg = d.cfg; S.tab = d.tab || S.tab; prev.redraw(S.cfg); }
+ drawEd(); setM('edit');
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+cap('artifact').then(a => { artifact = artifact || a; });
+cap('downloads').then(x => { downloads = x; });
+
+/* Работа на GitHub Pages: настройки лежат в config.json рядом с формой */
+function askToken(){
+ return new Promise(res => {
+  let m = $('tokbox');
+  if(!m){ m = document.createElement('div'); m.className = 'modal'; m.id = 'tokbox';
+   m.innerHTML = '<div class="card"><h3>Ключ для сохранения</h3><p class="note">Нужен один раз на этом устройстве, хранится только в этом браузере. Как получить: GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token. В «Repository access» выберите только хранилище с формой, в «Permissions» поставьте Contents: Read and write.</p>' +
+    '<p class="note"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Открыть страницу создания ключа</a></p>' +
+    '<input class="t" id="tokin" type="password" autocomplete="off" placeholder="github_pat_…"><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" id="tokno" type="button">Отмена</button><button class="btn main" id="tokok" type="button">Сохранить ключ</button></div></div>';
+   document.body.appendChild(m); }
+  const done = v => { m.classList.remove('on'); $('tokin').value = ''; res(v); };
+  $('tokno').onclick = () => done(null);
+  $('tokok').onclick = () => { const v = $('tokin').value.trim(); if(!v) return; try { localStorage.setItem('uf-gh-token', v); } catch(_) {} done(v); };
+  m.classList.add('on'); $('tokin').focus();
+ });
+}
+async function ghSave(){
+ let tok = null; try { tok = localStorage.getItem('uf-gh-token'); } catch(_) {}
+ if(!tok){ tok = await askToken(); if(!tok) return; }
+ const R = ufRepo(), H = {Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json'};
+ $('save').disabled = true; $('state').textContent = 'Сохраняю…'; persist();
+ try {
+  let sha;
+  const g = await fetch(R.api, {headers: H, cache: 'no-store'});
+  if(g.status === 401){ try { localStorage.removeItem('uf-gh-token'); } catch(_) {} throw new Error('ключ не подошёл, нажмите «Сохранить» ещё раз и введите новый'); }
+  if(g.ok) sha = (await g.json()).sha;
+  const body = JSON.stringify(S.cfg, null, 1);
+  const b64 = btoa(unescape(encodeURIComponent(body)));
+  const p = await fetch(R.api, {method: 'PUT', headers: H, body: JSON.stringify({message: 'Форма: изменения из конструктора', content: b64, sha})});
+  if(!p.ok){ if(p.status === 401 || p.status === 403){ try { localStorage.removeItem('uf-gh-token'); } catch(_) {} throw new Error('нет прав на запись: проверьте, что у ключа есть Contents: Read and write'); }
+   if(p.status === 409) throw new Error('форму только что сохранили в другом окне, обновите страницу'); throw new Error('ошибка ' + p.status); }
+  lastSaved = JSON.stringify(S.cfg); persist(); toast('Сохранено. Форма для клиентов обновится в течение минуты');
+ } catch(e){ toast('Не сохранилось: ' + e.message); }
+ $('save').disabled = false; status();
+}
+if(GH){
+ const bar = document.querySelector('.top .bar'); const l = document.createElement('a'); l.className = 'btn'; l.href = './'; l.target = '_blank'; l.rel = 'noopener'; l.textContent = 'Форма для клиентов'; l.style.textDecoration = 'none'; bar.insertBefore(l, $('state'));
+ $('state').textContent = 'Загружаю форму…';
+ let tok = null; try { tok = localStorage.getItem('uf-gh-token'); } catch(_) {}
+ ufLoad(tok).then(c => {
+  if(!c){ toast('Не удалось загрузить форму с сайта, открыт шаблон'); status(); return; }
+  lastSaved = JSON.stringify(c); S.cfg = c; S.tplUsed = '';
+  try { const d = JSON.parse(localStorage.getItem('uf-draft') || 'null'); if(d && d.base === lastSaved && d.cfg) S.cfg = d.cfg; } catch(_) {}
+  hist = []; fut = []; prev.redraw(S.cfg); prev.reset(); drawEd();
+ });
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Урал FISHka · снасти для зимней рыбалки · заказ</title><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700;800&display=swap" rel="stylesheet"><style>html,body{margin:0;background:#eef5f9}#app{max-width:560px;margin:0 auto}#wait{font:16px sans-serif;color:#5d7385;text-align:center;padding:40px 16px}
+.uf{--uf-bg:#eef5f9;--uf-card:#fff;--uf-ink:#13293a;--uf-muted:#5d7385;--uf-line:#d6e3ec;--uf-deep:#0f2a3d;--uf-acc:#f26b1d;--uf-acc2:#ffefe4;--uf-err:#c0341d;
+ background:var(--uf-bg);color:var(--uf-ink);font:16px/1.45 "Golos Text",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100%;color-scheme:light}
+.uf *{box-sizing:border-box;min-width:0}
+.uf button,.uf input,.uf textarea{font:inherit;color:inherit}
+.uf-h{background:linear-gradient(160deg,#0f2a3d,#1d4a66);color:#fff;padding:18px 18px 16px}
+.uf-h b{font-size:18px;font-weight:800;display:block}
+.uf-h p{margin:6px 0 0;color:#cfe0ea;font-size:15px}
+.uf-pr{height:6px;background:rgba(255,255,255,.2);border-radius:9px;margin-top:14px;overflow:hidden}
+.uf-pr i{display:block;height:100%;background:var(--uf-acc);border-radius:9px;transition:width .25s}
+.uf-sn{font-size:13px;color:#cfe0ea;margin-top:6px}
+.uf-m{padding:16px 14px 18px}
+.uf h2{font-size:21px;margin:2px 2px 4px;line-height:1.2}
+.uf .uf-lead{margin:0 2px 14px;color:var(--uf-muted);font-size:15px}
+.uf-q{margin-bottom:18px}
+.uf-ql{font-weight:700;margin:0 2px 2px}
+.uf-ql em{color:var(--uf-acc);font-style:normal}
+.uf-qh{color:var(--uf-muted);font-size:14px;margin:0 2px 8px}
+.uf-os{display:flex;flex-wrap:wrap;gap:8px}
+.uf-os.cards{display:grid;gap:8px}
+.uf-o{border:2px solid var(--uf-line);background:var(--uf-card);border-radius:999px;padding:9px 15px;font-weight:600;cursor:pointer;min-height:44px;text-align:left}
+.uf-os.cards .uf-o{border-radius:14px;padding:10px 14px;width:100%}
+.uf-o small{display:block;font-weight:400;color:var(--uf-muted);font-size:13.5px;margin-top:2px}
+.uf-o .pz{float:right;font-weight:600;color:var(--uf-muted);font-size:14px;margin-left:8px}
+.uf-o.on{border-color:var(--uf-acc);background:var(--uf-acc2)}
+.uf-os.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.uf-os.pics .uf-o{border-radius:14px;padding:8px;width:100%}
+.uf-o img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:6px;background:var(--uf-line)}
+.uf-i{width:100%;border:2px solid var(--uf-line);border-radius:12px;padding:10px 12px;background:var(--uf-card);font-size:16px;min-height:46px}
+textarea.uf-i{min-height:84px;resize:vertical}
+.uf-tip{background:#fff7d6;border-radius:12px;padding:9px 12px;font-size:14px;margin-top:8px;color:#5a4500}
+.uf-e{color:var(--uf-err);font-size:14px;margin:6px 2px 0;font-weight:600}
+.uf-add{display:flex;flex-wrap:wrap;gap:8px}
+.uf-add button{border:2px dashed var(--uf-acc);background:var(--uf-card);color:var(--uf-acc);border-radius:12px;padding:9px 13px;font-weight:700;min-height:44px;cursor:pointer}
+.uf-add.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.uf-add.pics button{text-align:left;padding:8px}
+.uf-add img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:6px}
+.uf-ith img{width:52px;height:52px;object-fit:cover;border-radius:10px;flex:none}
+.uf-it{background:var(--uf-card);border:2px solid var(--uf-line);border-radius:16px;padding:12px;margin-top:12px}
+.uf-ith{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.uf-ith b{flex:1;font-size:17px}
+.uf-qty{display:flex;align-items:center;gap:4px}
+.uf-qty button,.uf-x{width:40px;height:40px;border-radius:10px;border:2px solid var(--uf-line);background:var(--uf-bg);font-weight:800;cursor:pointer}
+.uf-qty span{min-width:26px;text-align:center;font-weight:700}
+.uf-x{color:var(--uf-err)}
+.uf-it .uf-q{margin-bottom:12px}
+.uf-it .uf-o{padding:7px 12px;min-height:40px;font-size:15px}
+.uf-sum{background:var(--uf-card);border-radius:16px;padding:14px;border:2px solid var(--uf-line)}
+.uf-sum pre{white-space:pre-wrap;margin:0;font:inherit;font-size:15px}
+.uf-tot{margin-top:10px;font-weight:800;font-size:18px}
+.uf-info{margin-top:12px;font-size:14.5px;color:var(--uf-muted);white-space:pre-line}
+.uf-nav{display:flex;gap:8px;padding:12px 14px 18px;position:sticky;bottom:0;background:linear-gradient(transparent,var(--uf-bg) 30%)}
+.uf-nav button{flex:1;border-radius:14px;min-height:50px;font-weight:700;border:2px solid var(--uf-line);background:var(--uf-card);cursor:pointer}
+.uf-nav .go{background:var(--uf-acc);border-color:var(--uf-acc);color:#fff;flex:2}
+.uf-fin{display:grid;gap:8px;margin-top:6px}
+.uf-fh{font-weight:700;margin:16px 2px 0}
+.uf-fin a,.uf-fin button{width:100%;display:block;text-align:center;border-radius:14px;padding:13px;font-weight:700;text-decoration:none;border:2px solid var(--uf-line);background:var(--uf-card);cursor:pointer;color:var(--uf-ink)}
+.uf-fin .go{background:var(--uf-acc);border-color:var(--uf-acc);color:#fff}
+.uf-ok{color:#1f7a50;font-weight:700;text-align:center;margin-top:8px;min-height:1.4em}
+.uf-f{text-align:center;color:var(--uf-muted);font-size:13px;padding:6px 14px 20px}
+</style></head><body><div id="app"><div id="wait">Загружаю форму…</div></div><script>
+/* Движок формы для клиента. Он же работает в предпросмотре и в выгруженной странице. */
+window.UF = (function(){
+ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+ function optOf(q, id){ return (q.opts||[]).find(o => o.id === id); }
+ function shown(cond, ans, qs){
+  if(!cond || !cond.q || !(cond.any||[]).length) return true;
+  const v = ans[cond.q];
+  if(v == null) return false;
+  if(Array.isArray(v)) return v.some(x => cond.any.includes(typeof x === 'object' ? x.pid : x));
+  return cond.any.includes(v);
+ }
+ function mount(root, cfg, opt){
+  opt = opt || {};
+  let st = opt.state || {i:0, ans:{}, other:{}, done:false};
+  let err = {};
+  const steps = () => cfg.steps.filter(s => s.items.some(q => shown(q.showIf, st.ans)) && shown(s.showIf, st.ans));
+  const prod = id => (cfg.products||[]).find(p => p.id === id);
+  function emit(){ opt.onState && opt.onState(st); }
+
+  function qVal(q, ans, other){
+   const v = ans[q.id];
+   if(q.type === 'one'){ const o = optOf(q, v); if(!o) return ''; return o.other ? (other[q.id] || o.l) : o.l; }
+   if(q.type === 'many'){ return (v||[]).map(id => { const o = optOf(q,id); return o ? (o.other ? (other[q.id+'.'+id] || o.l) : o.l) : ''; }).filter(Boolean).join(', '); }
+   return (v||'').trim();
+  }
+  function itemPrice(it){
+   const p = prod(it.pid); if(!p) return 0;
+   let base = +p.price || 0, add = 0;
+   (p.fields||[]).forEach(f => { if(!shown(f.showIf, it.f)) return; const o = optOf(f, it.f[f.id]); if(o){ if(+o.price) base = +o.price; if(+o.add) add += +o.add; } });
+   return (base + add) * (it.qty||1);
+  }
+  function refVal(items, fid){
+   const out = [];
+   items.forEach(x => { const p = prod(x.pid); (p && p.fields || []).forEach(f => { if(f.id === fid && shown(f.showIf, x.f)){ const v = qVal(f, x.f, x.o||{}); v && !out.includes(v) && out.push(v); } }); });
+   return out.join(' / ');
+  }
+  function itemText(it, items){
+   const p = prod(it.pid); if(!p) return '';
+   const parts = (p.fields||[]).filter(f => shown(f.showIf, it.f)).map(f => {
+    let v = qVal(f, it.f, it.o||{}); const o = optOf(f, it.f[f.id]);
+    if(o && o.ref && items){ const r = refVal(items, o.ref); if(r) v += ' (' + r + ')'; }
+    return v ? (f.short ? f.short + ': ' : '') + v : ''; }).filter(Boolean);
+   return p.name + (parts.length ? ' — ' + parts.join(', ') : '');
+  }
+  function summary(){
+   const L = []; let tot = 0, priced = true, any = false;
+   steps().forEach(s => s.items.forEach(q => {
+    if(!shown(q.showIf, st.ans)) return;
+    if(q.type === 'cart'){
+     if(q.short && (st.ans[q.id]||[]).length) L.push(q.short + ':');
+     (st.ans[q.id]||[]).forEach((it,k) => { const pr = itemPrice(it); any = true; if(!pr) priced = false; tot += pr;
+      L.push((k+1) + ') ' + itemText(it, st.ans[q.id]) + ' × ' + (it.qty||1) + (cfg.meta.prices && pr ? ' · ≈' + money(pr) : '')); });
+     if((st.ans[q.id]||[]).length) L.push('');
+    } else {
+     const v = qVal(q, st.ans, st.other); if(v) L.push((q.short || q.l) + ': ' + v);
+    }
+   }));
+   return {text: L.join('\n').trim(), tot, priced: priced && any};
+  }
+  function orderText(){
+   const sm = summary();
+   return (cfg.meta.orderHead ? cfg.meta.orderHead + '\n\n' : '') + sm.text + (cfg.meta.prices && sm.tot ? '\n\nПримерно: ' + money(sm.tot) + ' без доставки' : '');
+  }
+  function channels(){
+   const m = cfg.meta, t = encodeURIComponent(orderText()), out = [];
+   if(/^https:\/\//.test(m.vk || '')) out.push({k:'vk', href:m.vk, l:'Скопировать и открыть сообщения ВК'});
+   let wa = String(m.wa || '').replace(/\D/g, ''); if(wa.length === 11 && wa[0] === '8') wa = '7' + wa.slice(1);
+   if(wa.length >= 10) out.push({k:'wa', href:'https://wa.me/' + wa + '?text=' + t, l:'Отправить в WhatsApp'});
+   const tg = String(m.tg || '').trim().replace(/^https?:\/\/t\.me\//, '').replace(/^@/, '');
+   if(/^[A-Za-z0-9_]{4,32}$/.test(tg)) out.push({k:'tg', href:'https://t.me/' + tg + '?text=' + t, l:'Отправить в Telegram'});
+   const em = String(m.email || '').trim();
+   if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) out.push({k:'mail', href:'mailto:' + em + '?subject=' + encodeURIComponent(m.orderHead || 'Заказ с формы') + '&body=' + t, l:'Отправить на почту'});
+   return out;
+  }
+  function copyText(txt){
+   let ok = false;
+   try { const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    root.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length); ok = document.execCommand('copy'); ta.remove(); } catch(_) {}
+   try { navigator.clipboard.writeText(txt).catch(() => {}); ok = ok || !!navigator.clipboard; } catch(_) {}
+   return ok;
+  }
+  function check(s){
+   err = {};
+   s.items.forEach(q => {
+    if(!shown(q.showIf, st.ans)) return;
+    const v = st.ans[q.id];
+    if(q.type === 'cart'){
+     if(q.req && !(v||[]).length) err[q.id] = 'Добавьте хотя бы одну позицию';
+     (v||[]).forEach(it => { const p = prod(it.pid); (p && p.fields || []).forEach(f => {
+      if(f.req && shown(f.showIf, it.f) && !it.f[f.id]) err[it.u + f.id] = 'Выберите вариант'; }); });
+     return;
+    }
+    if(q.req && (v == null || v === '' || (Array.isArray(v) && !v.length))) err[q.id] = q.type === 'one' || q.type === 'many' ? 'Выберите вариант' : 'Заполните, пожалуйста';
+   });
+   return !Object.keys(err).length;
+  }
+  function optsHtml(q, val, key, other, many){
+   const pics = (q.opts||[]).some(o => o.img), cards = !pics && (q.opts||[]).some(o => o.h);
+   const pr = o => cfg.meta.prices && (+o.price || +o.add) ? '<span class="pz">' + (+o.add ? '+' : '') + esc(money(+o.price || +o.add)) + '</span>' : '';
+   let h = '<div class="uf-os' + (pics ? ' pics' : cards ? ' cards' : '') + '">' + (q.opts||[]).map(o => {
+    const on = many ? (val||[]).includes(o.id) : val === o.id;
+    return '<button type="button" class="uf-o' + (on ? ' on' : '') + '" data-k="' + esc(key) + '" data-o="' + esc(o.id) + '"' + (many ? ' data-many="1"' : '') + ' aria-pressed="' + on + '">' + (o.img ? '<img src="' + esc(o.img) + '" alt="">' : '') + pr(o) + esc(o.l) + (o.h && (cards || pics) ? '<small>' + esc(o.h) + '</small>' : '') + '</button>';
+   }).join('') + '</div>';
+   (q.opts||[]).forEach(o => {
+    const on = many ? (val||[]).includes(o.id) : val === o.id;
+    if(on && o.other) h += '<input class="uf-i" style="margin-top:8px" data-ok="' + esc(many ? key + '.' + o.id : key) + '" placeholder="' + esc(o.ph || 'Напишите свой вариант') + '" value="' + esc(other[many ? q.id + '.' + o.id : q.id] || '') + '">';
+    if(on && o.tip) h += '<div class="uf-tip">' + esc(o.tip) + '</div>';
+   });
+   return h;
+  }
+  function qHtml(q, ans, other, key, eKey){
+   const lab = '<div class="uf-ql">' + esc(q.l) + (q.req ? ' <em>*</em>' : '') + '</div>' + (q.h ? '<div class="uf-qh">' + esc(q.h) + '</div>' : '');
+   let body = '';
+   if(q.type === 'one' || q.type === 'many') body = optsHtml(q, ans[q.id], key, other, q.type === 'many');
+   else if(q.type === 'long') body = '<textarea class="uf-i" data-t="' + esc(key) + '" placeholder="' + esc(q.ph||'') + '">' + esc(ans[q.id]||'') + '</textarea>';
+   else body = '<input class="uf-i" data-t="' + esc(key) + '" type="' + (q.type === 'phone' ? 'tel' : q.type === 'date' ? 'date' : 'text') + '" placeholder="' + esc(q.ph||'') + '" value="' + esc(ans[q.id]||'') + '">';
+   return '<div class="uf-q">' + lab + body + (err[eKey] ? '<div class="uf-e">' + esc(err[eKey]) + '</div>' : '') + '</div>';
+  }
+  function cartHtml(q){
+   const items = st.ans[q.id] || [];
+   let h = '<div class="uf-q"><div class="uf-ql">' + esc(q.l) + (q.req ? ' <em>*</em>' : '') + '</div>' + (q.h ? '<div class="uf-qh">' + esc(q.h) + '</div>' : '');
+   const ps = (q.prods||[]).map(prod).filter(Boolean);
+   h += '<div class="uf-add' + (ps.some(p => p.img) ? ' pics' : '') + '">' + ps.map(p => '<button type="button" data-addp="' + esc(p.id) + '" data-q="' + esc(q.id) + '">' + (p.img ? '<img src="' + esc(p.img) + '" alt="">' : '') + '+ ' + esc(p.name) + '</button>').join('') + '</div>';
+   if(err[q.id]) h += '<div class="uf-e">' + esc(err[q.id]) + '</div>';
+   items.forEach((it, k) => {
+    const p = prod(it.pid); if(!p) return;
+    const pr = itemPrice(it);
+    h += '<div class="uf-it"><div class="uf-ith">' + (p.img ? '<img src="' + esc(p.img) + '" alt="">' : '') + '<b>' + esc(p.name) + '</b><div class="uf-qty"><button type="button" data-qty="-1" data-q="' + esc(q.id) + '" data-n="' + k + '" aria-label="Меньше">−</button><span>' + (it.qty||1) + '</span><button type="button" data-qty="1" data-q="' + esc(q.id) + '" data-n="' + k + '" aria-label="Больше">+</button></div><button type="button" class="uf-x" data-rm="' + k + '" data-q="' + esc(q.id) + '" aria-label="Убрать">✕</button></div>';
+    if(p.h) h += '<div class="uf-qh">' + esc(p.h) + '</div>';
+    (p.fields||[]).forEach(f => { if(shown(f.showIf, it.f)) h += qHtml(f, it.f, it.o || (it.o = {}), q.id + '|' + k + '|' + f.id, it.u + f.id); });
+    if(cfg.meta.prices && pr) h += '<div class="uf-qh" style="text-align:right;margin:0">≈ ' + esc(money(pr)) + '</div>';
+    h += '</div>';
+   });
+   return h + '</div>';
+  }
+  function draw(){
+   const S = steps();
+   if(st.i >= S.length) st.i = Math.max(0, S.length - 1);
+   const total = S.length + 1, cur = st.done ? total : st.i + 1;
+   let h = '<div class="uf-h"><b>' + esc(cfg.meta.brand) + '</b>' + (st.i === 0 && !st.done ? '<p>' + esc(cfg.meta.intro) + '</p>' : '') +
+    '<div class="uf-pr"><i style="width:' + Math.round(cur / total * 100) + '%"></i></div><div class="uf-sn">Шаг ' + cur + ' из ' + total + (st.done ? ' · проверка' : ' · ' + esc(S[st.i] ? S[st.i].t : '')) + '</div></div><div class="uf-m">';
+   if(st.done){
+    const sm = summary();
+    h += '<h2>Проверьте заказ</h2><p class="uf-lead">' + esc(cfg.meta.check) + '</p><div class="uf-sum"><pre>' + esc(sm.text || 'Пока пусто') + '</pre>' +
+     (cfg.meta.prices && sm.tot ? '<div class="uf-tot">Примерно ' + esc(money(sm.tot)) + (sm.priced ? '' : ' + позиции без цены') + '</div><div class="uf-qh" style="margin:2px 0 0">' + esc(cfg.meta.priceNote) + '</div>' : '') + '</div>' +
+     '<div class="uf-fh">Куда отправить заказ</div><div class="uf-fin">' + channels().map((c, i) => '<a' + (i ? '' : ' class="go"') + ' data-fin="' + c.k + '" href="' + esc(c.href) + '"' + (c.k === 'mail' ? '' : ' target="_blank" rel="noopener"') + '>' + esc(c.l) + '</a>').join('') + '<button type="button" data-fin="copy">Только скопировать текст</button></div><div class="uf-ok" id="ufok" role="status"></div>' +
+     '<div class="uf-info">' + esc(cfg.meta.after) + '</div>';
+   } else if(S[st.i]){
+    const s = S[st.i];
+    h += '<h2>' + esc(s.t) + '</h2>' + (s.h ? '<p class="uf-lead">' + esc(s.h) + '</p>' : '');
+    s.items.forEach(q => { if(!shown(q.showIf, st.ans)) return; h += q.type === 'cart' ? cartHtml(q) : qHtml(q, st.ans, st.other, q.id, q.id); });
+   } else h += '<p class="uf-lead">В форме пока нет вопросов.</p>';
+   h += '</div><div class="uf-nav">' + (st.i > 0 || st.done ? '<button type="button" data-nav="back">Назад</button>' : '') +
+    (st.done ? '' : '<button type="button" class="go" data-nav="next">' + (st.i >= S.length - 1 ? 'Проверить заказ' : 'Дальше') + '</button>') + '</div>' +
+    '<div class="uf-f">' + esc(cfg.meta.footer) + '</div>';
+   root.innerHTML = '<div class="uf">' + h + '</div>';
+  }
+  function setPath(key, fn){
+   const p = key.split('|');
+   if(p.length === 1) return fn(st.ans, p[0], st.other);
+   const it = (st.ans[p[0]]||[])[+p[1]]; if(it) fn(it.f, p[2], it.o || (it.o = {}));
+  }
+  function toTop(){ root.scrollTop = 0; if(opt.standalone) window.scrollTo(0, 0); }
+  function msg(t){ const e = root.querySelector('#ufok'); if(e) e.textContent = t; }
+  root.addEventListener('click', e => {
+   const b = e.target.closest('button,a[data-fin]'); if(!b || !root.contains(b)) return;
+   const d = b.dataset;
+   if(d.o){ setPath(d.k, (A, id) => { if(d.many){ const a = A[id] = (A[id]||[]).slice(); const i = a.indexOf(d.o); i < 0 ? a.push(d.o) : a.splice(i,1); } else A[id] = A[id] === d.o ? null : d.o; }); delete err[d.k]; draw(); emit(); return; }
+   if(d.addp){ const a = st.ans[d.q] = (st.ans[d.q]||[]).slice(); a.push({u: 'i' + Math.random().toString(36).slice(2,7), pid: d.addp, qty: 1, f: {}, o: {}}); delete err[d.q]; draw(); emit();
+    const its = root.querySelectorAll('.uf-it'); its.length && its[its.length-1].scrollIntoView({block:'nearest'}); return; }
+   if(d.qty){ const it = st.ans[d.q][+d.n]; it.qty = Math.max(1, (it.qty||1) + (+d.qty)); draw(); emit(); return; }
+   if(d.rm != null){ st.ans[d.q].splice(+d.rm, 1); draw(); emit(); return; }
+   if(d.nav === 'back'){ if(st.done) st.done = false; else st.i--; err = {}; draw(); emit(); toTop(); return; }
+   if(d.nav === 'next'){ const S = steps(); if(!check(S[st.i])){ draw(); const x = root.querySelector('.uf-e'); x && x.scrollIntoView({block:'center'}); return; }
+    if(st.i >= S.length - 1) st.done = true; else st.i++; draw(); emit(); toTop(); return; }
+   if(d.fin){
+    const ok = copyText(orderText());
+    if(d.fin === 'wa' || d.fin === 'tg' || d.fin === 'mail') msg('Текст заказа уже вставлен в сообщение: осталось нажать «Отправить»');
+    else if(d.fin === 'vk') msg(ok ? 'Текст заказа скопирован. Вставьте его в сообщение сообществу и отправьте' : 'Выделите текст заказа выше, скопируйте и вставьте в сообщение сообществу');
+    else msg(ok ? 'Скопировано' : 'Не удалось скопировать: выделите текст заказа выше и скопируйте вручную');
+   }
+  });
+  root.addEventListener('input', e => {
+   const t = e.target;
+   if(t.dataset.t) setPath(t.dataset.t, (A, id) => { A[id] = t.value; });
+   if(t.dataset.ok){ const k = t.dataset.ok, p = k.split('|');
+    if(p.length === 1) st.other[k] = t.value;
+    else { const it = (st.ans[p[0]]||[])[+p[1]]; if(it) (it.o || (it.o = {}))[p[2]] = t.value; } }
+   emit();
+  });
+  draw();
+  return {redraw(c){ if(c) cfg = c; err = {}; draw(); }, reset(){ st = {i:0, ans:{}, other:{}, done:false}; err = {}; draw(); emit(); }, state: () => st};
+ }
+ return {mount, esc};
+})();
+</script><script>
+window.ufRepo = function(){
+ const m = /^([^.]+)\.github\.io$/.exec(location.hostname);
+ if(!m) return null;
+ const parts = location.pathname.split('/').filter(Boolean);
+ const repo = parts.length && !/\.html$/.test(parts[0]) ? parts[0] : m[1] + '.github.io';
+ return {o: m[1], r: repo, api: 'https://api.github.com/repos/' + m[1] + '/' + repo + '/contents/config.json'};
+};
+window.ufLoad = async function(token){
+ const R = ufRepo();
+ if(R){ try { const h = {Accept: 'application/vnd.github.raw+json'}; if(token) h.Authorization = 'Bearer ' + token;
+  const r = await fetch(R.api, {headers: h, cache: 'no-store'}); if(r.ok) return JSON.parse(await r.text()); } catch(_) {} }
+ try { const r = await fetch('config.json?t=' + Date.now(), {cache: 'no-store'}); if(r.ok) return await r.json(); } catch(_) {}
+ return null;
+};
+</script><script>const FALLBACK = {"meta": {"brand": "Урал FISHka · снасти для зимней рыбалки ", "intro": "Здравствуйте! Подберу снасти не просто на рипуса, а под вашу рыбалку: водоём, глубину и привычки. Пара минут, и заказ у меня 🤝", "check": "Проверьте и отправьте заказ удобным способом. Я отвечу и подтвержу заказ.", "after": "Как дальше: подтвержу заказ и срок, обычно около недели (в декабре очередь).\nПредоплату не беру. Когда заказ готов, пришлю номер накладной, после этого оплата переводом на карту или по ссылке. При самовывозе можно наличными.\nСамовывоз: Челябинск, Энгельса 50, в будни с 11:00, лучше позвонить заранее.\nТелефон: +7 (951) 776-09-77.", "footer": "Урал FISHka · снасти ручной работы · Челябинск · НЧНХ!", "orderHead": "Здравствуйте! Заказ с формы:", "vk": "https://vk.com/write-200745814", "wa": "", "tg": "", "email": "", "prices": true, "priceNote": "Цены ориентировочные, без доставки. Точную сумму подтвержу в сообщении."}, "products": [{"id": "rod", "name": "Удочка с хлопушкой", "img": "foto/01-udochka-s-hlopushkoy.jpg", "price": 1200, "h": "Делаю сам и настраиваю хлопушку под ваш вес груза, чтобы видно было даже осторожную поклёвку", "fields": [{"id": "f_model", "type": "one", "req": true, "l": "Модель", "short": "", "opts": [{"id": "m_razb", "l": "Разборная с хлопушкой", "price": 1200, "h": "Хлыстик снимается: можно ставить другой под другой вес"}, {"id": "m_light", "l": "Облегчённая неразборная", "price": 2300, "h": "Тормоз катушки верхним винтом"}, {"id": "m_dbl", "l": "Неразборная с двойным тормозом", "price": 2500, "h": "Барашек сверху и боковой курковый тормоз"}, {"id": "m_dblr", "l": "Разборная с двойным тормозом", "price": 2700, "h": "Двойной тормоз и сменный хлыст"}, {"id": "m_slow", "l": "С пружинным кивком: медленное опускание", "price": 2400, "h": "Пружина без карбоновой вставки, кивок опускается плавно"}, {"id": "m_help", "l": "Не знаю, посоветуйте", "tip": "Подберу модель сам и напишу варианты."}]}, {"id": "f_w", "type": "one", "req": true, "l": "Под какой вес грузика настроить хлопушку", "short": "вес", "h": "Хлопушка регулируется примерно ±1 г (на тяжёлых весах ±2 г). Нужны разные веса — добавьте ещё один хлыстик.", "opts": [{"id": "w2", "l": "2 г"}, {"id": "w2_5", "l": "2,5 г"}, {"id": "w3", "l": "3 г, стандарт"}, {"id": "w4", "l": "4 г"}, {"id": "w5", "l": "5 г"}, {"id": "w6", "l": "6 г", "other": false}, {"id": "w7", "l": "7 г"}, {"id": "w8", "l": "8 г"}, {"id": "w10", "l": "10 г"}, {"id": "w_oth", "l": "Другой", "other": false, "ph": "Например, 3,5 г"}, {"id": "w_pod", "l": "Подберите сами", "tip": "Подберу по водоёму и глубине. Напишите их в пожеланиях в конце."}]}, {"id": "f_tip", "type": "one", "l": "Кончик хлыста", "short": "кончик", "opts": [{"id": "t_std", "l": "Как обычно"}, {"id": "t_clip", "l": "Удлинённый тюльпан «скрепка»"}, {"id": "t_ring", "l": "Круглое кольцо"}, {"id": "t_met", "l": "Металлическое кольцо со вставкой", "h": "Прочнее, не колется при подсечке"}]}, {"id": "f_color", "type": "one", "l": "Цвет", "short": "цвет", "opts": [{"id": "c_any", "l": "Любой"}, {"id": "c_black", "l": "Чёрный"}, {"id": "c_red", "l": "Красный"}, {"id": "c_or", "l": "Оранжевый"}, {"id": "c_gr", "l": "Зелёный"}, {"id": "c_bl", "l": "Голубой"}, {"id": "c_vi", "l": "Фиолетовый"}, {"id": "c_oth", "l": "Другой", "other": true}]}, {"id": "f_line", "type": "one", "l": "На удочке будет", "short": "", "h": "Под плетёнку делаю хлыст мягче", "opts": [{"id": "l_mono", "l": "Леска"}, {"id": "l_braid", "l": "Плетёнка"}, {"id": "l_na", "l": "Не знаю"}]}]}, {"id": "whip", "name": "Хлыстик с хлопушкой (без удочки)", "img": "foto/04-hlystik.jpg", "price": 750, "h": "Подходит к нашим удочкам. Для своей удочки проверьте входное отверстие.", "fields": [{"id": "f_w", "type": "one", "req": true, "l": "Под какой вес грузика настроить хлопушку", "short": "вес", "h": "Хлопушка регулируется примерно ±1 г (на тяжёлых весах ±2 г). Нужны разные веса — добавьте ещё один хлыстик.", "opts": [{"id": "w2", "l": "2 г"}, {"id": "w2_5", "l": "2,5 г"}, {"id": "w3", "l": "3 г, стандарт"}, {"id": "w4", "l": "4 г"}, {"id": "w5", "l": "5 г"}, {"id": "w6", "l": "6 г"}, {"id": "w7", "l": "7 г"}, {"id": "w8", "l": "8 г"}, {"id": "w10", "l": "10 г"}, {"id": "w_oth", "l": "Другой", "other": true, "ph": "Например, 3,5 г"}]}, {"id": "f_tip", "type": "one", "l": "Кончик хлыста", "short": "кончик", "opts": [{"id": "t_std", "l": "Как обычно"}, {"id": "t_clip", "l": "Удлинённый тюльпан «скрепка»"}, {"id": "t_ring", "l": "Круглое кольцо"}, {"id": "t_met", "l": "Металлическое кольцо со вставкой", "h": "Прочнее, не колется при подсечке"}]}, {"id": "f_sl", "type": "one", "req": true, "l": "Втулка вашей удочки", "short": "втулка", "h": "Наши втулки 8 мм", "opts": [{"id": "s8", "l": "8 мм / удочка от вас"}, {"id": "s9", "l": "9 мм"}, {"id": "s_oth", "l": "Другая", "other": true, "ph": "Например, 6 мм", "tip": "Напишу, получится ли подогнать."}, {"id": "s_na", "l": "Не знаю", "tip": "Измерьте отверстие под хлыст. Если не получится, пришлите фото удочки в сообщении."}]}]}, {"id": "gar", "name": "Гирлянда", "img": "foto/05-girlyandy.jpg", "price": 385, "h": "Вяжу под вес вашей хлопушки, чтобы удочка и гирлянда работали в паре", "fields": [{"id": "g_n", "type": "one", "req": true, "l": "Сколько крючков", "short": "", "opts": [{"id": "n7", "l": "7 крючков", "price": 385}, {"id": "n10", "l": "10 крючков", "price": 550}, {"id": "n_oth", "l": "Другое число", "other": true, "ph": "Например, 5", "tip": "Считаю 50 ₽ за крючок."}]}, {"id": "g_w", "type": "one", "req": true, "l": "Вес груза", "short": "груз", "opts": [{"id": "gw_rod", "l": "Под вес моей хлопушки", "ref": "f_w"}, {"id": "w2", "l": "2 г"}, {"id": "w2_5", "l": "2,5 г"}, {"id": "w3", "l": "3 г, стандарт"}, {"id": "w4", "l": "4 г"}, {"id": "w5", "l": "5 г"}, {"id": "w6", "l": "6 г"}, {"id": "w7", "l": "7 г"}, {"id": "w8", "l": "8 г"}, {"id": "w10", "l": "10 г"}, {"id": "gw_oth", "l": "Другой", "other": true}]}, {"id": "g_hk", "type": "one", "l": "Крючки", "short": "крючки", "opts": [{"id": "h_any", "l": "На ваш выбор, самые рабочие"}, {"id": "h_red", "l": "Красные"}, {"id": "h_pink", "l": "Розовые кованые"}, {"id": "h_gold", "l": "Золотые кованые"}, {"id": "h_blk", "l": "Чёрные тонкие"}, {"id": "h_sil", "l": "Серебро"}, {"id": "h_ik", "l": "Owner Ikura"}, {"id": "h_kp", "l": "Owner Kappa"}, {"id": "h_oth", "l": "Другие", "other": true}]}, {"id": "g_b", "type": "one", "l": "Бисер", "short": "", "opts": [{"id": "b_no", "l": "Без бисера"}, {"id": "b_yes", "l": "С бисером", "price": 650, "tip": "С бисером ставлю груз не меньше 3 г."}, {"id": "b_alt", "l": "Через один: крючок, бисер, крючок", "price": 600}]}, {"id": "g_l", "type": "one", "l": "Длина поводка", "short": "поводок", "opts": [{"id": "p5", "l": "5 см (стандарт)"}, {"id": "p4", "l": "4 см"}, {"id": "p6", "l": "6 см"}, {"id": "p7", "l": "7 см"}, {"id": "p_oth", "l": "Другая", "other": true}]}]}, {"id": "feed", "name": "Кормушка", "img": "foto/08-kormushka.jpg", "price": 530, "h": "", "fields": [{"id": "k_s", "type": "one", "req": true, "l": "Размер", "short": "", "opts": [{"id": "k45", "l": "Малая, 45 г"}, {"id": "k60", "l": "Средняя, 60 г", "h": "Самая ходовая"}, {"id": "k80", "l": "Большая, 80 г", "h": "Для окуня и леща, для стартового закорма"}, {"id": "k_na", "l": "Подберите"}]}]}, {"id": "bag", "name": "Сумка или кофр", "img": "foto/09-sumka-chehol.jpg", "price": 380, "h": "Удочки и гирлянды доедут до лунки целыми и не запутаются", "fields": [{"id": "b_t", "type": "one", "req": true, "l": "Что именно", "short": "", "opts": [{"id": "bt_case", "l": "Сумка-чехол", "price": 380, "h": "До 5–6 удочек и гирлянды"}, {"id": "bt_zip", "l": "Сумка на молнии", "price": 380}, {"id": "bt_hard", "l": "Жёсткий кофр", "price": 1750}]}]}, {"id": "light", "name": "Подлёдная подсветка", "price": 0, "h": "Собирает рыбу под лункой, особенно в сумерках и в мутной воде. Наличие и цену скажу в сообщении.", "fields": [{"id": "li", "type": "one", "l": "Какая нужна", "short": "", "opts": [{"id": "li_max", "l": "Мощная, с регулятором и линзой"}, {"id": "li_s", "l": "Попроще"}, {"id": "li_h", "l": "Посоветуйте"}]}]}, {"id": "misc", "name": "Мелочи", "price": 0, "h": "То, что часто забывают докупить: перышки, икра, леска, дип", "fields": [{"id": "x", "type": "one", "req": true, "l": "Что положить", "short": "", "opts": [{"id": "x_f", "l": "Перышки, набор 3 шт", "price": 50}, {"id": "x_e", "l": "Силиконовая икра, 4 цвета", "price": 250}, {"id": "x_l22", "l": "Леска ULTRON 0,22, 100 м", "price": 350}, {"id": "x_l28", "l": "Леска ULTRON 0,28, 100 м", "price": 350}, {"id": "x_d", "l": "Дип-спрей (креветка или криль)", "price": 150}, {"id": "x_p", "l": "Прикормка", "price": 120}, {"id": "x_k", "l": "Боковой кивок", "price": 450}, {"id": "x_oth", "l": "Другое", "other": true}]}]}], "steps": [{"id": "s1", "t": "С чего начнём?", "h": "", "items": [{"id": "q_start", "type": "one", "req": true, "l": "Вы знаете, что нужно?", "short": "Подбор", "opts": [{"id": "st_know", "l": "Знаю, что нужно: соберу заказ сам", "h": "Выберете модель, вес и цвет, цена видна сразу"}, {"id": "st_help", "l": "Помогите подобрать", "h": "Новичок или сомневаетесь: задам пару вопросов о рыбалке и подскажу"}, {"id": "st_kit", "l": "Соберите готовый комплект за меня", "h": "Скажете, что нужно и какой бюджет. Предложу варианты, можно и подешевле без потери качества"}]}]}, {"id": "s2", "t": "О вашей рыбалке", "h": "От водоёма и глубины зависит, под какой вес настраивать хлопушку.", "showIf": {"q": "q_start", "any": ["st_help", "st_kit"]}, "items": [{"id": "q_lake", "type": "one", "l": "Где будете ловить", "short": "Водоём", "opts": [{"id": "lk_uv", "l": "Увильды", "h": "Обычно 3–5 г; в глухозимье 2–4, при активном клёве 5–7"}, {"id": "lk_ing", "l": "Инголь", "h": "Часто берут лёгкие веса"}, {"id": "lk_tur", "l": "Тургояк", "h": "Огрузка больше, до 10 г"}, {"id": "lk_oth", "l": "Другой водоём", "other": true, "ph": "Например, Иртяш"}, {"id": "lk_na", "l": "Пока не знаю"}]}, {"id": "q_depth", "type": "one", "l": "Глубина", "short": "Глубина", "opts": [{"id": "dp1", "l": "До 15 м"}, {"id": "dp2", "l": "15–25 м"}, {"id": "dp3", "l": "25–35 м", "tip": "На такой глубине обычно берут второй хлыст потяжелее."}, {"id": "dp4", "l": "Глубже 35 м"}, {"id": "dp_na", "l": "Не знаю"}]}, {"id": "q_exp", "type": "one", "l": "Опыт", "short": "Опыт", "opts": [{"id": "ex1", "l": "Первый раз", "tip": "Новичку советую удочку на 4–5 г и гирлянды под тот же вес. Лучше иметь два веса: лёгкий и потяжелее."}, {"id": "ex2", "l": "Ловил на чужие снасти"}, {"id": "ex3", "l": "Ловлю давно"}]}]}, {"id": "s_kit", "t": "Какой комплект собрать", "h": "Отметьте, что нужно. Остальное подберу сам и напишу цену по каждой позиции.", "showIf": {"q": "q_start", "any": ["st_kit"]}, "items": [{"id": "q_kit", "type": "many", "req": true, "l": "В комплект", "short": "Комплект", "opts": [{"id": "k_rod", "l": "Удочка с хлопушкой"}, {"id": "k_whip", "l": "Запасной хлыстик на другой вес", "h": "Чтобы ловить и на лёгкий, и на тяжёлый груз"}, {"id": "k_gar", "l": "Гирлянды под эти веса"}, {"id": "k_feed", "l": "Кормушка"}, {"id": "k_bag", "l": "Сумка-чехол"}, {"id": "k_light", "l": "Подлёдная подсветка"}, {"id": "k_misc", "l": "Перышки, икра, леска"}]}, {"id": "q_n", "type": "one", "l": "На сколько человек", "short": "Человек", "opts": [{"id": "n1", "l": "Для себя"}, {"id": "n2", "l": "На двоих"}, {"id": "n3", "l": "Больше", "other": true}]}, {"id": "q_bud", "type": "one", "l": "Бюджет", "short": "Бюджет", "h": "Цена комплекта зависит от того, что в него войдёт. Скажите ориентир, и я подберу лучшее в эти деньги.", "opts": [{"id": "bd1", "l": "До 2 000 ₽"}, {"id": "bd2", "l": "2 000–4 000 ₽"}, {"id": "bd3", "l": "4 000–7 000 ₽"}, {"id": "bd5", "l": "Предложите два варианта: подороже и подешевле"}, {"id": "bd4", "l": "Не важно, главное качество"}]}]}, {"id": "s3", "t": "Состав заказа", "h": "Добавьте позиции и настройте каждую. Если в заказе две хлопушки разного веса, добавьте их отдельно.", "showIf": {"q": "q_start", "any": ["st_know", "st_help"]}, "items": [{"id": "q_cart", "type": "cart", "req": true, "l": "Что положить", "h": "", "prods": ["rod", "whip", "gar", "feed"]}]}, {"id": "s_more", "t": "Что ещё пригодится", "h": "Необязательно: если ничего не нужно, нажмите «Дальше».", "showIf": {"q": "q_start", "any": ["st_know", "st_help"]}, "items": [{"id": "q_more", "type": "cart", "l": "Добавить к заказу", "short": "Дополнительно", "h": "", "prods": ["bag", "light", "misc"]}]}, {"id": "s4", "t": "Получение", "h": "", "items": [{"id": "q_dl", "type": "one", "req": true, "l": "Как получить заказ", "short": "Получение", "opts": [{"id": "d_self", "l": "Заберу сам: Челябинск, Энгельса 50", "h": "Будни с 11:00, лучше позвонить заранее"}, {"id": "d_sdek", "l": "СДЭК", "h": "Обычно 200–350 ₽ с упаковкой, 1–3 дня"}, {"id": "d_ozon", "l": "Озон", "h": "Около 200 ₽, нужно приложение Озон"}, {"id": "d_post", "l": "Почта России", "h": "Дольше, а СДЭК обычно не дороже"}]}, {"id": "q_city", "type": "text", "req": true, "l": "Город и пункт выдачи", "short": "Куда", "ph": "Например, Екатеринбург, СДЭК на Шаумяна", "showIf": {"q": "q_dl", "any": ["d_sdek", "d_ozon", "d_post"]}}, {"id": "q_fio", "type": "text", "req": true, "l": "ФИО получателя", "short": "Получатель", "h": "Нужно для накладной. Паспорт не нужен.", "showIf": {"q": "q_dl", "any": ["d_sdek", "d_ozon", "d_post"]}}, {"id": "q_when", "type": "one", "l": "Когда нужно", "short": "Срок", "opts": [{"id": "w_no", "l": "Не срочно"}, {"id": "w_wk", "l": "К ближайшим выходным", "tip": "В сезон очередь около недели. Постараюсь, но напишу честно, если не успеваю."}, {"id": "w_dt", "l": "К дате", "other": true, "ph": "Например, к 10 января"}]}]}, {"id": "s5", "t": "Контакты", "h": "", "items": [{"id": "q_name", "type": "text", "req": true, "l": "Как к вам обращаться", "short": "Имя", "ph": "Имя"}, {"id": "q_how", "type": "one", "req": true, "l": "Как с вами связаться", "short": "Связь", "opts": [{"id": "c_vk", "l": "Отвечу в сообщениях ВК", "tip": "Если профиль закрыт, я не смогу написать вам первым. Лучше оставьте телефон."}, {"id": "c_call", "l": "Позвоните"}, {"id": "c_wa", "l": "WhatsApp"}, {"id": "c_tg", "l": "Telegram"}]}, {"id": "q_ph", "type": "phone", "req": true, "l": "Телефон", "short": "Телефон", "ph": "+7 …", "showIf": {"q": "q_how", "any": ["c_call", "c_wa", "c_tg"]}}, {"id": "q_note", "type": "long", "l": "Пожелания", "short": "Пожелания", "ph": "Например: как у друга, но с красной катушкой; длина хлыста 30 см"}]}]};
+ufLoad().then(c => UF.mount(document.getElementById("app"), c || FALLBACK, {standalone: true}));</script></body></html>
