@@ -615,7 +615,7 @@
    "fields": [
     {
      "id": "x",
-     "type": "one",
+     "type": "many",
      "req": true,
      "l": "Что положить",
      "short": "",
